@@ -388,6 +388,25 @@
     background:var(--card);opacity:.55}
   .product-photo svg{width:56px;height:56px;position:relative;z-index:1}
   .product-photo img{position:relative;z-index:1}
+  .product-photo>img{width:100%;height:100%;object-fit:cover}
+  /* galeria de fotos do produto: desliza pro lado, setas e bolinhas */
+  .product-carousel{position:absolute;inset:0;z-index:1;overflow:hidden;touch-action:pan-y}
+  .carousel-track{display:flex;height:100%;transition:transform .32s ease}
+  .carousel-slide{flex:0 0 100%;height:100%}
+  .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+  .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;
+    border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);
+    color:#12211a;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:background .15s ease,transform .12s ease}
+  .carousel-btn:hover{background:#fff}
+  .carousel-btn:active{transform:translateY(-50%) scale(.94)}
+  .carousel-btn.prev{left:8px} .carousel-btn.next{right:8px}
+  .carousel-count{position:absolute;top:10px;right:10px;z-index:3;background:rgba(18,33,26,.72);color:#fff;
+    font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;line-height:1.35}
+  .carousel-dots{position:absolute;left:0;right:0;bottom:8px;z-index:3;display:flex;justify-content:center;gap:5px}
+  .carousel-dots button{width:26px;height:26px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+  .carousel-dots button::before{content:"";width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:background .15s ease,transform .15s ease}
+  .carousel-dots button.on::before{background:#fff;transform:scale(1.35)}
   .product-selo{position:absolute;top:10px;left:10px;z-index:2;background:var(--accent-fill);color:#fff;
     font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.16);
     max-width:calc(100% - 20px);line-height:1.35;text-align:center}
@@ -479,12 +498,27 @@
   .photo-picker:hover,.photo-picker:focus-within{border-color:var(--primary);color:var(--primary-strong)}
   .photo-picker strong{color:var(--ink);font-size:16px}
   .photo-picker span{font-size:13.5px}
-  .photo-picker img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .photo-picker .trocar{position:absolute;right:10px;bottom:10px;z-index:1;background:var(--card);
-    color:var(--primary-strong);font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px;
-    box-shadow:var(--shadow-sm)}
-  .photo-remove{margin-top:9px;background:none;border:0;padding:9px 4px;min-height:44px;
-    color:var(--danger);font-weight:700;font-size:14px}
+  /* prévias das fotos escolhidas: remover e reordenar (a 1ª é a capa) */
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+  .photo-thumb{background:var(--bg);border:1.5px solid var(--line);border-radius:15px;overflow:hidden}
+  .photo-thumb .thumb-img{position:relative;aspect-ratio:4/3;background:var(--bg-soft)}
+  .photo-thumb .thumb-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-thumb .capa{position:absolute;top:6px;left:6px;background:var(--primary-fill);color:#fff;
+    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px}
+  .photo-thumb .thumb-ops{display:flex}
+  .photo-thumb .thumb-ops button{flex:1;min-height:42px;border:0;background:transparent;color:var(--muted);
+    font-weight:800;font-size:16px;padding:8px 2px}
+  .photo-thumb .thumb-ops button:hover{color:var(--primary-strong);background:var(--primary-soft)}
+  .photo-thumb .thumb-ops button.remover:hover{color:var(--danger);background:var(--accent-soft)}
+  .photo-thumb .thumb-ops button[disabled]{opacity:.3;cursor:default;background:transparent;color:var(--muted)}
+  .photo-note{color:var(--muted);font-size:13.5px;font-weight:600;margin:10px 0 0;min-height:18px}
+  .photo-note.err{color:var(--danger)}
+  .photo-link-row{display:flex;gap:9px}
+  .photo-link-row input{flex:1;min-width:0}
+  .photo-link-row .btn{flex:none;min-height:54px}
+  .admin-thumb{width:56px;height:56px;flex:none;border-radius:13px;object-fit:cover;border:1px solid var(--line)}
+  .admin-thumb-vazia{width:56px;height:56px;flex:none;border-radius:13px;display:grid;place-items:center;
+    background:var(--bg-soft);color:var(--muted);border:1.5px dashed var(--line)}
   /* condição: três botões grandes */
   .condicao-row{display:flex;flex-wrap:wrap;gap:9px}
   .condicao-row button{flex:1 1 130px;min-height:54px;padding:11px 14px;border-radius:15px;
@@ -524,7 +558,7 @@
     html{scroll-behavior:auto}
     [data-panel]:not([hidden]){animation:none}
     .quiz-step.dir-next,.quiz-step.dir-prev{animation:none}
-    .btn,.progress-fill,.main-action,.contact-chip,.pick,.svc,.seg button,.cat-row button,.product{transition:none}
+    .btn,.progress-fill,.main-action,.contact-chip,.pick,.svc,.seg button,.cat-row button,.product,.carousel-track{transition:none}
     .product:hover{transform:none}
     .spinner{animation-duration:1.6s}
   }
@@ -923,22 +957,24 @@
         <div id="adminPanel" hidden>
           <div class="admin-card">
             <h2 id="adminFormTitle" tabindex="-1">Publicar produto</h2>
-            <p class="sub">Bem simples: fotinha, nome, preço e condição. Publicou, já aparece na vitrine com botão pro teu WhatsApp.</p>
+            <p class="sub">Bem simples: fotos, nome, preço e condição. Publicou, já aparece na vitrine com botão pro teu WhatsApp.</p>
             <form id="adminProductForm" autocomplete="off" novalidate>
               <div class="admin-grid">
                 <div class="full">
-                  <span class="sublabel" id="lblFoto">Foto do produto <span class="hint">(opcional, mas vende bem mais)</span></span>
+                  <span class="sublabel" id="lblFoto">Fotos do produto <span class="hint">(pode escolher várias de uma vez; a primeira é a capa)</span></span>
                   <label class="photo-picker" for="apFotoFile" aria-labelledby="lblFoto">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7l1.3-2.5h4.4L15.5 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                    <strong>Tocar pra escolher a foto</strong>
-                    <span>Da galeria ou da câmera do celular</span>
-                    <input class="sr-only" type="file" id="apFotoFile" accept="image/*" />
-                    <img id="apFotoPreview" alt="Prévia da foto do produto" hidden />
-                    <span class="trocar" id="apFotoTrocar" hidden>Trocar foto</span>
+                    <strong id="apFotoPickerTitle">Tocar pra escolher as fotos</strong>
+                    <span>Várias de uma vez, da galeria ou da câmera do celular</span>
+                    <input class="sr-only" type="file" id="apFotoFile" accept="image/*" multiple />
                   </label>
-                  <button class="photo-remove" type="button" id="apFotoRemove" hidden>Remover foto</button>
-                  <label class="sublabel" for="apFotoUrl" style="margin-top:10px">Ou foto por link <span class="hint">(opcional)</span></label>
-                  <input type="url" id="apFotoUrl" placeholder="https://..." />
+                  <div class="photo-grid" id="apFotoGrid" hidden></div>
+                  <p class="photo-note" id="apFotoNote" role="status"></p>
+                  <label class="sublabel" for="apFotoUrl" style="margin-top:10px">Ou adicionar foto por link <span class="hint">(opcional)</span></label>
+                  <div class="photo-link-row">
+                    <input type="url" id="apFotoUrl" placeholder="https://..." />
+                    <button class="btn btn-ghost" type="button" id="apFotoUrlAdd">Adicionar</button>
+                  </div>
                 </div>
                 <div class="full">
                   <label class="sublabel" for="apNome">Nome do produto</label>
@@ -1116,23 +1152,24 @@
         lojista: só ele pode escrever, mesmo se outra conta existir.
      4. SQL Editor → cola e roda o SQL abaixo (cria a tabela e as regras:
         qualquer pessoa LÊ os produtos; só quem fez login ESCREVE).
-     5. (Opcional, pra foto enviada do celular) Storage → New bucket:
-        nome "produtos", público. Sem isso, usa foto por link (URL).
+     5. (Opcional) Storage → New bucket: nome "produtos", público.
+        Sem bucket (ou se o envio falhar), o site salva a foto reduzida
+        direto no produto — a publicação não fica sem foto em silêncio.
 
      ---- SQL pra rodar no SQL Editor do Supabase ----
      create table public.produtos (
-       id uuid primary key default gen_random_uuid(),
+       id bigint generated always as identity primary key,
        nome text not null,
        categoria text not null default 'Acessórios',
        preco numeric not null default 0,
        condicao text default '',   -- 'Novo', 'Usado' ou 'Usado em estado de novo'
        descricao text default '',
        selo text default '',
-       foto_url text default '',
-       icone text default 'capa',
-       status text not null default 'ativo'
-         check (status in ('ativo','vendido','oculto')),
-       created_at timestamptz not null default now()
+       foto_url text default '',   -- primeira foto (capa)
+       fotos jsonb not null default '[]'::jsonb,  -- todas as fotos, em ordem
+       vendido boolean not null default false,
+       oculto boolean not null default false,
+       criado_em timestamptz not null default now()
      );
      alter table public.produtos enable row level security;
      create policy "leitura publica" on public.produtos
@@ -1142,11 +1179,13 @@
        using ((auth.jwt() ->> 'email') = 'SEU_EMAIL_AQUI')
        with check ((auth.jwt() ->> 'email') = 'SEU_EMAIL_AQUI');
 
-     ---- SE A TABELA JÁ EXISTE sem a coluna de condição, roda só isto: ----
+     ---- SE A TABELA JÁ EXISTE sem as colunas novas, roda só isto: ----
      alter table public.produtos add column if not exists condicao text default '';
      alter table public.produtos add column if not exists descricao text default '';
-     (Enquanto não rodar, o site salva a condição na coluna "selo" e a
-      vitrine mostra do mesmo jeito — nada quebra.)
+     alter table public.produtos add column if not exists fotos jsonb not null default '[]'::jsonb;
+     (Enquanto não rodar, nada quebra: a condição vai na coluna "selo" e a
+      lista de fotos vai guardada na coluna "foto_url", que o site lê de
+      volta. Rodar o SQL é o recomendado pra deixar o banco organizado.)
 
      ---- (opcional) bucket de fotos: depois de criar o bucket público
           "produtos" em Storage, roda também: ----
@@ -1612,8 +1651,9 @@
   }
   let produtosAtuais = PRODUTOS.map(function(p, i){
     const condicao = condicaoDe(p);
+    const fotos = (p.fotos && p.fotos.length) ? p.fotos.slice() : (p.foto ? [p.foto] : []);
     return Object.assign({}, p, {
-      id:"sim-" + i, status:"ativo", foto:p.foto || "", condicao:condicao,
+      id:"sim-" + i, status:"ativo", foto:fotos[0] || "", fotos:fotos, condicao:condicao,
       selo: condicao && (p.selo === "Novo" || p.selo === "Seminovo") ? "" : (p.selo || "")
     });
   });
@@ -1649,9 +1689,29 @@
       return okCat && okBusca;
     });
     $("productsGrid").innerHTML = lista.map(function(p){
-      const visual = p.foto
-        ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" style="width:100%;height:100%;object-fit:cover" />'
-        : ICONES[p.icone] || ICONES.capa;
+      const fotos = (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+      let visual;
+      if (fotos.length > 1) {
+        // galeria: desliza pro lado (swipe), setas e bolinhas
+        visual = '<div class="product-carousel" data-carousel>' +
+          '<div class="carousel-track">' + fotos.map(function(src, i){
+            return '<div class="carousel-slide"><img src="' + escapar(src) + '" loading="lazy" draggable="false" alt="' +
+              escapar(p.nome) + " — foto " + (i + 1) + " de " + fotos.length + '" /></div>';
+          }).join("") + "</div>" +
+          '<button class="carousel-btn prev" type="button" data-dir="-1" aria-label="Foto anterior de ' + escapar(p.nome) + '">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+          '<button class="carousel-btn next" type="button" data-dir="1" aria-label="Próxima foto de ' + escapar(p.nome) + '">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+          '<span class="carousel-count" data-count>1/' + fotos.length + "</span>" +
+          '<span class="carousel-dots">' + fotos.map(function(_, i){
+            return '<button type="button" data-slide="' + i + '" class="' + (i === 0 ? "on" : "") +
+              '" aria-label="Ver foto ' + (i + 1) + ' de ' + fotos.length + '"></button>';
+          }).join("") + "</span></div>";
+      } else if (fotos.length === 1) {
+        visual = '<img src="' + escapar(fotos[0]) + '" loading="lazy" alt="' + escapar(p.nome) + '" />';
+      } else {
+        visual = ICONES[p.icone] || ICONES.capa;
+      }
       const vendido = p.status === "vendido";
       const selo = vendido ? "Vendido" : (p.condicao || p.selo);
       const msg = "Olá! Vim pelo site da BA_R_R e quero este produto da vitrine: " +
@@ -1671,6 +1731,35 @@
         "</div></article>";
     }).join("");
     $("productsEmpty").hidden = lista.length > 0;
+    // liga as galerias (setas, bolinhas e deslizar com o dedo/mouse)
+    $("productsGrid").querySelectorAll("[data-carousel]").forEach(function(car){
+      const track = car.querySelector(".carousel-track");
+      const total = track.children.length;
+      const dots = car.querySelectorAll(".carousel-dots button");
+      const count = car.querySelector("[data-count]");
+      let atual = 0;
+      function irPara(i){
+        atual = ((i % total) + total) % total;
+        track.style.transform = "translateX(-" + (atual * 100) + "%)";
+        dots.forEach(function(d, j){ d.classList.toggle("on", j === atual); });
+        if (count) count.textContent = (atual + 1) + "/" + total;
+      }
+      car.querySelectorAll(".carousel-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){ irPara(atual + Number(btn.getAttribute("data-dir"))); });
+      });
+      dots.forEach(function(d){
+        d.addEventListener("click", function(){ irPara(Number(d.getAttribute("data-slide"))); });
+      });
+      let inicioX = null;
+      car.addEventListener("pointerdown", function(ev){ inicioX = ev.clientX; });
+      car.addEventListener("pointerup", function(ev){
+        if (inicioX === null) return;
+        const delta = ev.clientX - inicioX;
+        inicioX = null;
+        if (Math.abs(delta) > 40) irPara(atual + (delta < 0 ? 1 : -1));
+      });
+      car.addEventListener("pointercancel", function(){ inicioX = null; });
+    });
   }
   $("searchInput").addEventListener("input", renderProdutos);
   renderCategorias();
@@ -1689,7 +1778,6 @@
   let adminToken = "";       // fica só na memória desta aba (sem localStorage)
   let adminLogado = false;
   let editandoId = null;
-  let fotoArquivoDataUrl = "";
 
   function sbHeaders(comToken){
     // A chave publishable (sb_publishable_...) vai só no "apikey": ela não é
@@ -1710,26 +1798,60 @@
     return fetch(url, opcoes).then(function(res){ clearTimeout(timer); return res; },
                                     function(err){ clearTimeout(timer); throw err; });
   }
+  // lista de fotos do produto, de onde ela estiver guardada:
+  // coluna "fotos" (jsonb) ou, enquanto ela não existe, a lista em
+  // formato JSON dentro de "foto_url". Produto antigo: foto única.
+  function fotosDoRegistro(row){
+    function limpar(lista){
+      return (Array.isArray(lista) ? lista : [])
+        .map(function(f){ return String(f || "").trim(); })
+        .filter(function(f){ return !!f; });
+    }
+    if (Array.isArray(row.fotos) && row.fotos.length) return limpar(row.fotos);
+    if (typeof row.fotos === "string" && row.fotos.trim().charAt(0) === "[") {
+      try { const l = limpar(JSON.parse(row.fotos)); if (l.length) return l; } catch (e) {}
+    }
+    const capa = String(row.foto_url || "").trim();
+    if (capa.charAt(0) === "[") {
+      try { const l = limpar(JSON.parse(capa)); if (l.length) return l; } catch (e) {}
+    }
+    return capa ? [capa] : [];
+  }
   function mapearProduto(row){
     const condicao = condicaoDe(row);
+    const categoria = row.categoria || "Acessórios";
+    const fotos = fotosDoRegistro(row);
     return {
-      id: row.id, nome: row.nome || "", categoria: row.categoria || "Acessórios",
+      id: row.id, nome: row.nome || "", categoria: categoria,
       preco: Number(row.preco) || 0, descricao: row.descricao || "",
       condicao: condicao,
       selo: condicao && CONDICOES.indexOf(row.selo) >= 0 ? "" : (row.selo || ""),
-      foto: row.foto_url || "", icone: row.icone || "capa",
-      status: row.status || "ativo"
+      foto: fotos[0] || "", fotos: fotos,
+      // a tabela real não tem coluna "icone": o ícone vem da categoria
+      icone: row.icone || iconeDaCategoria(categoria),
+      // a tabela real marca vendido/oculto em colunas booleanas (sem "status")
+      status: row.status || (row.oculto ? "oculto" : row.vendido ? "vendido" : "ativo")
     };
   }
   function carregarDoSupabase(){
     if (!supabaseConfigurado) return Promise.resolve(false);
-    return fetchComPrazo(SB_URL + "/rest/v1/produtos?select=*&order=created_at.desc", {
+    // Sem "&order=..." na URL: a tabela real usa "criado_em" (não
+    // "created_at") e ordenar por coluna inexistente fazia o Supabase
+    // recusar a leitura inteira (erro 42703), caindo nos produtos de
+    // exemplo. A ordem (mais novos primeiro) é feita aqui no navegador.
+    return fetchComPrazo(SB_URL + "/rest/v1/produtos?select=*", {
       headers: sbHeaders(false)
     }, 12000).then(function(res){
       if (!res.ok) throw new Error("leitura falhou");
       return res.json();
     }).then(function(rows){
       if (!Array.isArray(rows)) return false;
+      rows.sort(function(a, b){
+        const ta = Date.parse(a.criado_em || a.created_at || "") || 0;
+        const tb = Date.parse(b.criado_em || b.created_at || "") || 0;
+        if (tb !== ta) return tb - ta;
+        return (Number(b.id) || 0) - (Number(a.id) || 0);
+      });
       // leitura ok (mesmo vazia) manda: simulados só sem chaves ou com falha
       produtosAtuais = rows.map(mapearProduto);
       $("shopNote").textContent = "Confirma preço e disponibilidade no WhatsApp.";
@@ -1765,8 +1887,9 @@
     $("adminPanel").hidden = false;
     adminBanner.className = "admin-banner ok";
     adminBanner.innerHTML = "<div><strong>Tu entrou" + (email ? " como " + escapar(email) : "") + ".</strong>" +
-      "Publica um produto aqui embaixo — fotinha, nome, preço e condição — que ele já aparece na vitrine pra todo mundo.</div>";
+      "Publica um produto aqui embaixo — fotos, nome, preço e condição — que ele já aparece na vitrine pra todo mundo.</div>";
     renderAdminLista();
+    verificarColunaFotos();
     // leva a tela até a área de postagem (o login não pode "sumir" sem mostrar nada)
     const titulo = $("adminFormTitle");
     titulo.focus({ preventScroll:true });
@@ -1870,7 +1993,11 @@
         apFotoUrl = $("apFotoUrl"), apFotoFile = $("apFotoFile");
   let condicaoEscolhida = "";
   let seloPreservado = "";   // selo antigo fora das condições (ex.: "Instalado")
-  let fotoRemovida = false;
+  const MAX_FOTOS = 10;
+  // fotos do formulário, em ordem (a primeira é a capa):
+  // { src: prévia/endereço, blob: arquivo reduzido pra enviar ou null, nome }
+  let fotosFormulario = [];
+  let preparandoFotos = false;
 
   function marcarCondicao(valor){
     condicaoEscolhida = valor || "";
@@ -1885,41 +2012,124 @@
     });
   });
 
-  function mostrarPreviewFoto(src){
-    const img = $("apFotoPreview");
-    img.hidden = !src;
-    if (src) img.src = src; else img.removeAttribute("src");
-    $("apFotoTrocar").hidden = !src;
-    $("apFotoRemove").hidden = !src;
+  function fotoNota(texto, erro){
+    const nota = $("apFotoNote");
+    nota.className = "photo-note" + (erro ? " err" : "");
+    nota.textContent = texto || "";
   }
-  apFotoUrl.addEventListener("input", function(){
-    fotoArquivoDataUrl = ""; apFotoFile.value = ""; fotoRemovida = false;
-    mostrarPreviewFoto(apFotoUrl.value.trim());
-  });
+  function renderFotosFormulario(erro){
+    const grid = $("apFotoGrid");
+    grid.hidden = fotosFormulario.length === 0;
+    grid.innerHTML = fotosFormulario.map(function(f, i){
+      return '<div class="photo-thumb">' +
+        '<div class="thumb-img"><img src="' + escapar(f.src) + '" alt="Foto ' + (i + 1) + ' do produto" />' +
+        (i === 0 ? '<span class="capa">Capa</span>' : "") + "</div>" +
+        '<div class="thumb-ops">' +
+          '<button type="button" data-foto-op="esquerda" data-i="' + i + '"' + (i === 0 ? " disabled" : "") +
+            ' aria-label="Mover foto ' + (i + 1) + ' pra esquerda">‹</button>' +
+          '<button type="button" class="remover" data-foto-op="remover" data-i="' + i +
+            '" aria-label="Remover foto ' + (i + 1) + '">×</button>' +
+          '<button type="button" data-foto-op="direita" data-i="' + i + '"' +
+            (i === fotosFormulario.length - 1 ? " disabled" : "") +
+            ' aria-label="Mover foto ' + (i + 1) + ' pra direita">›</button>' +
+        "</div></div>";
+    }).join("");
+    grid.querySelectorAll("button[data-foto-op]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        const i = Number(btn.getAttribute("data-i"));
+        const op = btn.getAttribute("data-foto-op");
+        let foco = i;
+        if (op === "remover") { fotosFormulario.splice(i, 1); foco = Math.min(i, fotosFormulario.length - 1); }
+        else {
+          const j = op === "esquerda" ? i - 1 : i + 1;
+          if (j < 0 || j >= fotosFormulario.length) return;
+          const tmp = fotosFormulario[i];
+          fotosFormulario[i] = fotosFormulario[j];
+          fotosFormulario[j] = tmp;
+          foco = j;
+        }
+        renderFotosFormulario();
+        const alvo = grid.querySelector('button[data-foto-op="' + op + '"][data-i="' + foco + '"]:not([disabled])') ||
+                     grid.querySelector('button[data-foto-op="remover"][data-i="' + foco + '"]');
+        if (alvo) alvo.focus();
+      });
+    });
+    $("apFotoPickerTitle").textContent = fotosFormulario.length
+      ? "Adicionar mais fotos" : "Tocar pra escolher as fotos";
+    if (erro) fotoNota(erro, true);
+    else if (fotosFormulario.length)
+      fotoNota(fotosFormulario.length + (fotosFormulario.length === 1 ? " foto escolhida" : " fotos escolhidas") +
+        " — a primeira é a capa. Usa ‹ › pra mudar a ordem e × pra remover.");
+    else fotoNota("");
+  }
+
+  // várias fotos de uma vez: cada uma é reduzida aqui no aparelho antes
+  // de salvar (rápido de enviar e leve na vitrine). Foto que não der pra
+  // ler NÃO entra na lista e o motivo aparece na tela — nada em silêncio.
   apFotoFile.addEventListener("change", function(){
-    const file = apFotoFile.files && apFotoFile.files[0];
-    if (!file) return;
-    fotoRemovida = false;
-    apFotoUrl.value = "";
-    const reader = new FileReader();
-    reader.onload = function(){
-      fotoArquivoDataUrl = String(reader.result || "");
-      mostrarPreviewFoto(fotoArquivoDataUrl);
-    };
-    reader.readAsDataURL(file);
+    const files = Array.prototype.slice.call(apFotoFile.files || []);
+    apFotoFile.value = ""; // permite escolher a mesma foto de novo depois
+    if (!files.length || preparandoFotos) return;
+    preparandoFotos = true;
+    fotoNota("Preparando as fotos...");
+    const erros = [];
+    let cadeia = Promise.resolve();
+    files.forEach(function(file){
+      cadeia = cadeia.then(function(){
+        if (fotosFormulario.length >= MAX_FOTOS) {
+          erros.push("Limite de " + MAX_FOTOS + " fotos por produto — as extras não entraram.");
+          return null;
+        }
+        if (!file.type || file.type.indexOf("image/") !== 0) {
+          erros.push("“" + file.name + "” não é uma imagem e não entrou.");
+          return null;
+        }
+        if (file.size > 15 * 1024 * 1024) {
+          erros.push("“" + file.name + "” é muito pesada (mais de 15 MB) e não entrou.");
+          return null;
+        }
+        return prepararFoto(file).then(function(pronta){
+          fotosFormulario.push({ src: pronta.dataUrl, blob: pronta.blob, nome: file.name });
+          renderFotosFormulario();
+        }).catch(function(err){
+          erros.push(err && err.message && err.message.indexOf("GIF") >= 0 ? err.message
+            : "Não consegui ler “" + file.name + "” (formato não suportado neste aparelho) — ela não entrou. Tenta outra foto ou uma captura de tela dela.");
+        });
+      });
+    });
+    cadeia.then(function(){
+      preparandoFotos = false;
+      renderFotosFormulario(erros.filter(function(e, i){ return erros.indexOf(e) === i; }).join(" "));
+    });
   });
-  $("apFotoRemove").addEventListener("click", function(){
-    fotoArquivoDataUrl = ""; apFotoFile.value = ""; apFotoUrl.value = "";
-    fotoRemovida = true;
-    mostrarPreviewFoto("");
+
+  function adicionarFotoPorLink(){
+    const url = apFotoUrl.value.trim();
+    if (!url) { fotoNota("Cola o link da foto primeiro, depois toca em Adicionar.", true); apFotoUrl.focus(); return; }
+    if (!/^https?:\/\//i.test(url) && url.indexOf("data:image/") !== 0) {
+      fotoNota("Esse link não parece um endereço de foto (precisa começar com https://).", true);
+      apFotoUrl.focus();
+      return;
+    }
+    if (fotosFormulario.length >= MAX_FOTOS) {
+      fotoNota("Limite de " + MAX_FOTOS + " fotos por produto.", true);
+      return;
+    }
+    fotosFormulario.push({ src: url, blob: null, nome: "" });
+    apFotoUrl.value = "";
+    renderFotosFormulario();
+  }
+  $("apFotoUrlAdd").addEventListener("click", adicionarFotoPorLink);
+  apFotoUrl.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter") { ev.preventDefault(); adicionarFotoPorLink(); }
   });
 
   function limparFormProduto(){
-    editandoId = null; fotoArquivoDataUrl = ""; fotoRemovida = false; seloPreservado = "";
+    editandoId = null; fotosFormulario = []; seloPreservado = "";
     [apNome, apPreco, apDescricao, apFotoUrl].forEach(function(el){ el.value = ""; });
     apFotoFile.value = ""; apStatus.value = "ativo"; apCategoria.value = "Celulares";
     marcarCondicao("");
-    mostrarPreviewFoto("");
+    renderFotosFormulario();
     $("adminFormTitle").textContent = "Publicar produto";
     $("apSaveBtn").textContent = "Publicar na vitrine";
     $("apCancelBtn").hidden = true;
@@ -1939,54 +2149,125 @@
     return parseFloat(t);
   }
 
-  // diminui a foto do celular antes de enviar (mais rápido e economiza espaço);
-  // se algo der errado, envia o arquivo original mesmo.
+  function blobParaDataUrl(blob){
+    return new Promise(function(resolve, reject){
+      const reader = new FileReader();
+      reader.onload = function(){ resolve(String(reader.result || "")); };
+      reader.onerror = function(){ reject(new Error("leitura falhou")); };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  // Reduz a foto do celular aqui no aparelho (no máximo 1280px e mirando
+  // ~170 KB) e devolve { blob, dataUrl }. O dataUrl é a garantia: se o
+  // bucket de fotos do Supabase não existir ou recusar o envio, a foto
+  // reduzida é salva direto no produto e aparece na vitrine do mesmo
+  // jeito — nunca publica sem foto em silêncio. Foto ilegível rejeita.
   function prepararFoto(file){
-    return new Promise(function(resolve){
-      if (!file.type || file.type.indexOf("image/") !== 0 || file.type === "image/gif") { resolve(file); return; }
+    if (file.type === "image/gif") {
+      if (file.size > 3 * 1024 * 1024)
+        return Promise.reject(new Error("“" + file.name + "” é um GIF muito pesado e não entrou — escolhe uma foto comum."));
+      return blobParaDataUrl(file).then(function(dataUrl){ return { blob: file, dataUrl: dataUrl }; });
+    }
+    return new Promise(function(resolve, reject){
       const url = URL.createObjectURL(file);
       const img = new Image();
-      const desistir = function(){ URL.revokeObjectURL(url); resolve(file); };
-      img.onerror = desistir;
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("foto ilegível")); };
       img.onload = function(){
-        try {
-          const max = 1280;
-          const escala = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-          if (escala >= 1 && file.size < 600 * 1024) { desistir(); return; }
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.naturalWidth * escala);
-          canvas.height = Math.round(img.naturalHeight * escala);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.toBlob(function(blob){
-            URL.revokeObjectURL(url);
-            resolve(blob && blob.size < file.size ? blob : file);
-          }, "image/jpeg", 0.85);
-        } catch (e) { desistir(); }
+        const base = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+        const tentativas = [];
+        [1, 0.8, 0.62].forEach(function(s){
+          [0.82, 0.72, 0.6].forEach(function(q){ tentativas.push({ escala: base * s, qualidade: q }); });
+        });
+        let melhor = null, idx = 0;
+        function concluir(blob){
+          URL.revokeObjectURL(url);
+          if (!blob) { reject(new Error("foto ilegível")); return; }
+          blobParaDataUrl(blob).then(function(dataUrl){
+            resolve({ blob: blob, dataUrl: dataUrl });
+          }, reject);
+        }
+        function tentar(){
+          if (idx >= tentativas.length) { concluir(melhor); return; }
+          const t = tentativas[idx++];
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * t.escala));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * t.escala));
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function(blob){
+              if (blob && (!melhor || blob.size < melhor.size)) melhor = blob;
+              if (blob && blob.size <= 170 * 1024) concluir(blob);
+              else tentar();
+            }, "image/jpeg", t.qualidade);
+          } catch (e) { concluir(melhor); }
+        }
+        tentar();
       };
       img.src = url;
     });
   }
 
-  function enviarFotoSupabase(file){
-    return prepararFoto(file).then(function(arquivo){
-      const ext = arquivo.type === "image/jpeg" ? ".jpg" : "";
-      const nome = Date.now() + "-" + file.name.replace(/\.[^.]+$/, "").replace(/[^\w\-]+/g, "_") + ext;
-      return fetchComPrazo(SB_URL + "/storage/v1/object/produtos/" + encodeURIComponent(nome), {
-        method: "POST",
-        headers: { "apikey": SUPABASE_ANON_KEY,
-                   "Authorization": "Bearer " + adminToken,
-                   "Content-Type": arquivo.type || "application/octet-stream",
-                   "x-upsert": "true" },
-        body: arquivo
-      }, 30000).then(function(res){
-        if (!res.ok) throw new Error("upload falhou");
-        return SB_URL + "/storage/v1/object/public/produtos/" + encodeURIComponent(nome);
+  // Tenta guardar a foto no bucket público "produtos" e CONFERE se o
+  // endereço público abre de verdade. Qualquer falha rejeita — quem
+  // chama usa a foto reduzida (dataUrl) salva direto no produto.
+  function enviarFotoSupabase(blob, nomeOriginal){
+    const ext = blob.type === "image/png" ? ".png"
+      : blob.type === "image/gif" ? ".gif"
+      : blob.type === "image/webp" ? ".webp" : ".jpg";
+    const base = String(nomeOriginal || "foto").replace(/\.[^.]+$/, "")
+      .replace(/[^\w\-]+/g, "_").slice(0, 40) || "foto";
+    const nome = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + base + ext;
+    return fetchComPrazo(SB_URL + "/storage/v1/object/produtos/" + encodeURIComponent(nome), {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY,
+                 "Authorization": "Bearer " + adminToken,
+                 "Content-Type": blob.type || "application/octet-stream",
+                 "x-upsert": "true" },
+      body: blob
+    }, 25000).then(function(res){
+      if (!res.ok) throw new Error("upload falhou");
+      const publica = SB_URL + "/storage/v1/object/public/produtos/" + encodeURIComponent(nome);
+      return fetchComPrazo(publica, { method: "HEAD" }, 8000).then(function(confere){
+        if (!confere.ok) throw new Error("foto não ficou pública");
+        return publica;
       });
     });
   }
 
+  // Resolve as fotos do formulário pro endereço final de cada uma, na
+  // ordem escolhida. fallback = quantas foram salvas direto no produto
+  // porque o bucket não respondeu (a foto entra na vitrine igual).
+  function resolverFotosFormulario(){
+    let fallback = 0;
+    return Promise.all(fotosFormulario.map(function(f){
+      if (!f.blob || !supabaseConfigurado) return Promise.resolve(f.src);
+      return enviarFotoSupabase(f.blob, f.nome).catch(function(){
+        fallback++;
+        return f.src; // dataUrl da foto reduzida
+      });
+    })).then(function(urls){ return { urls: urls, fallback: fallback }; });
+  }
+
   // colunas que a tabela ainda não tem (descobertas na primeira gravação)
   let colunasFaltando = {};
+  // confere de antemão se a coluna "fotos" já existe, pra primeira
+  // publicação não precisar falhar uma vez antes de usar a alternativa
+  function verificarColunaFotos(){
+    if (!supabaseConfigurado || colunasFaltando.fotos) return;
+    fetchComPrazo(SB_URL + "/rest/v1/produtos?select=fotos&limit=1", {
+      headers: sbHeaders(false)
+    }, 10000).then(function(res){
+      if (res.ok) return;
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        const texto = String((data && data.message) || "");
+        if (texto.indexOf("fotos") >= 0) colunasFaltando.fotos = true;
+      });
+    }).catch(function(){ /* sem resposta: a gravação descobre sozinha */ });
+  }
   function gravarProduto(produto){
     // devolve Promise com o produto salvo (com id) e produto._avisos[]
     if (!supabaseConfigurado) {
@@ -1999,16 +2280,27 @@
       produtosAtuais.unshift(novo);
       return Promise.resolve(novo);
     }
+    // colunas reais da tabela: sem "icone"/"status" — vendido e oculto
+    // são booleanos (mandar coluna inexistente faz a gravação ser recusada)
+    const fotos = produto.fotos || (produto.foto ? [produto.foto] : []);
     const corpo = {
       nome: produto.nome, categoria: produto.categoria, preco: produto.preco,
       condicao: produto.condicao, descricao: produto.descricao,
-      selo: produto.selo, foto_url: produto.foto,
-      icone: produto.icone, status: produto.status
+      selo: produto.selo, foto_url: fotos[0] || "", fotos: fotos,
+      vendido: produto.status === "vendido",
+      oculto: produto.status === "oculto"
     };
     const avisos = [];
+    // sem a coluna "fotos" na tabela, a lista inteira vai guardada em
+    // "foto_url" (JSON) e o site lê de volta — nenhuma foto se perde
+    function semColunaFotos(){
+      corpo.foto_url = fotos.length > 1 ? JSON.stringify(fotos) : (fotos[0] || "");
+      delete corpo.fotos;
+    }
     Object.keys(colunasFaltando).forEach(function(col){
       if (col in corpo) { delete corpo[col]; avisos.push(col); }
     });
+    if (colunasFaltando.fotos) semColunaFotos();
     if (colunasFaltando.condicao && produto.condicao) corpo.selo = produto.condicao;
     const headers = Object.assign(sbHeaders(true), { "Prefer": "return=representation" });
     const url = editandoId
@@ -2021,12 +2313,16 @@
         if (res.ok) return res.json();
         return res.json().catch(function(){ return {}; }).then(function(data){
           const texto = String((data && (data.message || data.hint || data.code)) || "");
-          const m = texto.match(/'([a-z_]+)' column/i);
-          // tabela antiga sem a coluna: guarda a condição no selo e tenta de novo
+          // "Could not find the 'fotos' column..." ou "column produtos.fotos does not exist"
+          const m = texto.match(/'([a-z_]+)' column/i) ||
+                    texto.match(/column (?:[a-z_]+\.)?([a-z_]+) does not exist/i);
+          // tabela antiga sem a coluna: condição vai pro selo, lista de
+          // fotos vai pra foto_url, e tenta de novo — nada se perde
           if (m && m[1] in corpo) {
             colunasFaltando[m[1]] = true;
             if (m[1] === "condicao" && produto.condicao) corpo.selo = produto.condicao;
-            delete corpo[m[1]];
+            if (m[1] === "fotos") semColunaFotos();
+            else delete corpo[m[1]];
             avisos.push(m[1]);
             return tentar();
           }
@@ -2040,6 +2336,10 @@
       const salvo = mapearProduto(Array.isArray(rows) ? rows[0] : rows);
       // se a coluna não existe, a condição foi pro selo: mantém na tela também
       if (!salvo.condicao && produto.condicao) salvo.condicao = produto.condicao;
+      if ((!salvo.fotos || !salvo.fotos.length) && fotos.length) {
+        salvo.fotos = fotos.slice();
+        salvo.foto = fotos[0];
+      }
       salvo._avisos = avisos;
       if (editandoId) {
         const i = produtosAtuais.findIndex(function(p){ return p.id === editandoId; });
@@ -2057,49 +2357,87 @@
     const preco = parsePreco(apPreco.value);
     if (!nome) { msg.className = "admin-msg err"; msg.textContent = "Dá um nome pro produto (ex.: Samsung Galaxy A15 128 GB)."; apNome.focus(); return; }
     if (isNaN(preco) || preco < 0) { msg.className = "admin-msg err"; msg.textContent = "Informa o preço (ex.: 699,90)."; apPreco.focus(); return; }
-    const file = apFotoFile.files && apFotoFile.files[0];
-    if (file && file.size > 15 * 1024 * 1024) {
+    if (preparandoFotos) {
       msg.className = "admin-msg err";
-      msg.textContent = "Essa foto é muito pesada (mais de 15 MB). Escolhe uma foto menor ou tira outra.";
+      msg.textContent = "Espera um instante: ainda estou preparando as fotos escolhidas.";
       return;
+    }
+    // link colado e não adicionado entra junto, pra não ficar pra trás
+    if (apFotoUrl.value.trim()) {
+      adicionarFotoPorLink();
+      if (apFotoUrl.value.trim()) {
+        msg.className = "admin-msg err";
+        msg.textContent = "O link de foto não entrou (confere o endereço ou apaga o campo) — nada foi publicado ainda.";
+        return;
+      }
     }
 
     const btn = $("apSaveBtn");
     const eraEdicao = !!editandoId;
+    const statusEscolhido = apStatus.value;
     btn.disabled = true; btn.textContent = eraEdicao ? "Salvando..." : "Publicando...";
-    let fotoNaoSubiu = false;
+    let resultadoFotos = { urls: [], fallback: 0 };
 
-    let fotoPromise;
-    if (file && supabaseConfigurado) {
-      // se o bucket de fotos ainda não existir, publica sem foto e avisa —
-      // a postagem não pode travar por causa da foto
-      fotoPromise = enviarFotoSupabase(file).catch(function(){ fotoNaoSubiu = true; return ""; });
-    }
-    else if (file) fotoPromise = Promise.resolve(fotoArquivoDataUrl);
-    else if (apFotoUrl.value.trim()) fotoPromise = Promise.resolve(apFotoUrl.value.trim());
-    else if (fotoArquivoDataUrl && !fotoRemovida) fotoPromise = Promise.resolve(fotoArquivoDataUrl);
-    else fotoPromise = Promise.resolve("");
-
-    fotoPromise.then(function(foto){
+    resolverFotosFormulario().then(function(resultado){
+      resultadoFotos = resultado;
       return gravarProduto({
         nome: nome, categoria: apCategoria.value, preco: preco,
-        condicao: condicaoEscolhida, selo: seloPreservado, status: apStatus.value,
-        descricao: apDescricao.value.trim(), foto: foto || "",
+        condicao: condicaoEscolhida, selo: seloPreservado, status: statusEscolhido,
+        descricao: apDescricao.value.trim(),
+        foto: resultado.urls[0] || "", fotos: resultado.urls,
         icone: iconeDaCategoria(apCategoria.value)
       });
     }).then(function(salvo){
       limparFormProduto();
-      renderCategorias(); renderProdutos(); renderAdminLista();
-      let texto = supabaseConfigurado
-        ? (eraEdicao ? "Pronto! Produto atualizado e já valendo na vitrine." : "Pronto! Produto publicado na vitrine.")
-        : (eraEdicao ? "Produto atualizado na simulação (só neste aparelho)." : "Produto adicionado na simulação (só neste aparelho).");
-      if (fotoNaoSubiu)
-        texto += " Só a foto não subiu: confere se o bucket público “produtos” existe no Storage do Supabase, ou edita o produto e usa foto por link.";
-      if (salvo && salvo._avisos && salvo._avisos.indexOf("descricao") >= 0)
-        texto += " Atenção: a descrição não foi salva porque a tabela ainda não tem a coluna “descricao” (o SQL de ajuste está comentado no código do site).";
-      msg.className = "admin-msg ok";
-      msg.textContent = texto;
-      msg.scrollIntoView({ behavior:"smooth", block:"center" });
+      // limpa busca e filtro: o produto novo não pode ficar escondido atrás deles
+      categoriaAtiva = "Todos";
+      $("searchInput").value = "";
+      // recarrega a vitrine do banco: o produto aparece no catálogo
+      // sem precisar recarregar a página na mão
+      const recarregar = supabaseConfigurado ? carregarDoSupabase() : Promise.resolve(false);
+      return recarregar.then(function(recarregou){
+        let confirmado = !supabaseConfigurado;
+        if (recarregou) {
+          confirmado = produtosAtuais.some(function(p){ return String(p.id) === String(salvo.id); });
+          if (!confirmado) produtosAtuais.unshift(salvo);
+        }
+        renderCategorias(); renderProdutos(); renderAdminLista();
+        const qtdFotos = resultadoFotos.urls.length;
+        const comFotos = qtdFotos === 0 ? " (sem foto — edita quando quiser adicionar)"
+          : qtdFotos === 1 ? " com 1 foto" : " com " + qtdFotos + " fotos";
+        let texto;
+        if (!supabaseConfigurado)
+          texto = (eraEdicao ? "Produto atualizado na simulação" : "Produto adicionado na simulação") +
+            comFotos + " (só neste aparelho).";
+        else if (statusEscolhido === "oculto")
+          texto = "Produto salvo como oculto" + comFotos + " — ele não aparece na vitrine até tu editar e marcar “Aparecendo (à venda)”.";
+        else if (statusEscolhido === "vendido")
+          texto = "Produto salvo como vendido" + comFotos + " — aparece na vitrine com o selo de vendido.";
+        else
+          texto = (eraEdicao ? "Pronto! Produto atualizado na vitrine" : "Pronto! Produto publicado na vitrine") + comFotos + ".";
+        if (resultadoFotos.fallback > 0)
+          texto += " O bucket de fotos do Supabase não respondeu, então " +
+            (resultadoFotos.fallback === 1 ? "a foto foi salva" : resultadoFotos.fallback + " fotos foram salvas") +
+            " direto no produto — aparece na vitrine do mesmo jeito.";
+        if (salvo && salvo._avisos && salvo._avisos.indexOf("descricao") >= 0)
+          texto += " Atenção: a descrição não foi salva porque a tabela ainda não tem a coluna “descricao” (o SQL de ajuste está comentado no código do site).";
+        if (supabaseConfigurado && recarregou && confirmado && statusEscolhido !== "oculto")
+          texto += " Recarreguei a vitrine do banco e ele já está no catálogo, sem precisar recarregar a página.";
+        else if (supabaseConfigurado && recarregou && !confirmado)
+          texto += " Atenção: salvei, mas a leitura do banco não trouxe o produto de volta agora — confere ele na lista aqui embaixo antes de divulgar.";
+        else if (supabaseConfigurado && !recarregou)
+          texto += " Não consegui recarregar a vitrine do banco agora, mas o produto foi salvo e aparece pra todo mundo assim que a página carregar.";
+        msg.className = "admin-msg ok";
+        msg.textContent = texto;
+        if (statusEscolhido !== "oculto") {
+          const ver = document.createElement("a");
+          ver.href = "#vitrine";
+          ver.textContent = " Ver na vitrine →";
+          ver.style.fontWeight = "800";
+          msg.appendChild(ver);
+        }
+        msg.scrollIntoView({ behavior:"smooth", block:"center" });
+      });
     }).catch(function(err){
       msg.className = "admin-msg err";
       msg.textContent = err && (err.status === 401 || err.status === 403)
@@ -2109,7 +2447,7 @@
         : "Não consegui salvar agora. Confere a internet e tenta de novo — o que tu preencheu continua aqui no formulário.";
     }).then(function(){
       btn.disabled = false;
-      if (!editandoId) btn.textContent = "Publicar na vitrine";
+      btn.textContent = editandoId ? "Salvar alterações" : "Publicar na vitrine";
     });
   });
 
@@ -2125,10 +2463,15 @@
         : p.status === "oculto" ? '<span class="admin-badge oculto">Oculto</span>'
         : '<span class="admin-badge">Ativo</span>';
       const rotulo = p.condicao || p.selo;
-      return '<div class="admin-item" data-id="' + escapar(p.id) + '">' +
+      const qtdFotos = (p.fotos && p.fotos.length) || (p.foto ? 1 : 0);
+      const miniatura = qtdFotos
+        ? '<img class="admin-thumb" src="' + escapar((p.fotos && p.fotos[0]) || p.foto) + '" alt="" loading="lazy" />'
+        : '<span class="admin-thumb-vazia" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7l1.3-2.5h4.4L15.5 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>';
+      return '<div class="admin-item" data-id="' + escapar(p.id) + '">' + miniatura +
         '<div class="info"><strong>' + escapar(p.nome) + "</strong>" +
         "<span>" + escapar(p.categoria) + " · " + formatarPreco(Number(p.preco) || 0) +
-        (rotulo ? " · " + escapar(rotulo) : "") + "</span>" +
+        (rotulo ? " · " + escapar(rotulo) : "") +
+        " · " + (qtdFotos === 0 ? "sem foto" : qtdFotos === 1 ? "1 foto" : qtdFotos + " fotos") + "</span>" +
         (p.descricao ? '<span class="desc">' + escapar(p.descricao) + "</span>" : "") +
         "</div>" + badge +
         '<div class="ops">' +
@@ -2156,7 +2499,7 @@
     return fetchComPrazo(SB_URL + "/rest/v1/produtos?id=eq." + encodeURIComponent(id), {
       method: "PATCH",
       headers: Object.assign(sbHeaders(true), { "Prefer": "return=representation" }),
-      body: JSON.stringify({ status: status })
+      body: JSON.stringify({ vendido: status === "vendido", oculto: status === "oculto" })
     }, 15000).then(function(res){
       if (!res.ok) throw new Error("status falhou");
       p.status = status;
@@ -2192,11 +2535,11 @@
       marcarCondicao(p.condicao || "");
       seloPreservado = p.condicao ? "" : (p.selo || "");
       apStatus.value = p.status || "ativo"; apDescricao.value = p.descricao || "";
-      apFotoUrl.value = (p.foto && p.foto.indexOf("data:") !== 0) ? p.foto : "";
-      fotoArquivoDataUrl = (p.foto && p.foto.indexOf("data:") === 0) ? p.foto : "";
-      fotoRemovida = false;
+      apFotoUrl.value = "";
+      fotosFormulario = ((p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []))
+        .map(function(src){ return { src: src, blob: null, nome: "" }; });
       apFotoFile.value = "";
-      mostrarPreviewFoto(p.foto || "");
+      renderFotosFormulario();
       $("adminFormTitle").textContent = "Editar produto";
       $("apSaveBtn").textContent = "Salvar alterações";
       $("apCancelBtn").hidden = false;
