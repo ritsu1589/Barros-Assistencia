@@ -573,8 +573,8 @@
   /* tela do carrinho/checkout/pagamento (tela cheia, como o detalhe) */
   body.cart-open{overflow:hidden}
   .cart-overlay{z-index:100}
-  .cart-inner{width:min(920px,100%);margin-inline:auto;padding:20px 16px calc(128px + var(--bottom-pad))}
-  @media (min-width:760px){.cart-inner{padding:26px 28px calc(128px + var(--bottom-pad))}}
+  .cart-inner{width:min(920px,100%);margin-inline:auto;padding:20px 16px calc(48px + var(--bottom-pad))}
+  @media (min-width:760px){.cart-inner{padding:26px 28px calc(56px + var(--bottom-pad))}}
   .cart-steps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
   .cart-steps span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 8px;border-radius:999px;
     background:var(--bg-soft);color:var(--muted);font-size:13px;font-weight:800;border:1px solid var(--line)}
@@ -631,9 +631,14 @@
   .summary-total strong{font-size:24px;letter-spacing:-.02em}
   .summary-note{color:var(--muted);font-size:13px;margin:9px 0 0;line-height:1.55}
   .cart-layout{display:grid;gap:16px}
+  /* resumo + botão de avançar juntos na mesma coluna: o botão fica
+     logo embaixo do resumo, alinhado à direita (sem barra fixa) */
+  .summary-col{display:grid;gap:14px;align-content:start}
+  .summary-action{display:flex;justify-content:flex-end}
+  .summary-action .btn{width:min(100%,340px);min-height:58px;font-size:16.5px;border-radius:16px}
   @media (min-width:860px){
     .cart-layout{grid-template-columns:1.55fr 1fr;align-items:start}
-    .cart-layout .summary-card{position:sticky;top:86px}
+    .cart-layout .summary-col{position:sticky;top:86px}
   }
   .checkout-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;
     box-shadow:var(--shadow-sm);display:grid;gap:17px}
@@ -655,8 +660,9 @@
   .pix-box span{color:var(--muted)}
   .checkout-alt{display:grid;gap:10px;margin-top:16px}
   .checkout-alt .btn{width:100%}
-  .cart-bar{flex-wrap:wrap}
-  .cart-bar .btn{flex:1 1 200px}
+  /* sem barra fixa no carrinho/checkout: o botão de avançar mora
+     embaixo do resumo (.summary-action), então a barra some vazia */
+  .cart-bar:empty{display:none}
   /* tela de pagamento Pix */
   .pix-pay{max-width:560px;margin-inline:auto;text-align:center}
   .pix-qr{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;
@@ -2673,11 +2679,11 @@
       '<div class="cart-layout"><div class="cart-items">' +
         itensCarrinho().map(htmlItemCarrinho).join("") +
         '<button class="btn btn-ghost" type="button" data-action="ver-vitrine">Continuar comprando</button>' +
-      "</div>" + htmlResumo(itensCarrinho(), total, checkout.entrega) + "</div>";
-    bar.innerHTML =
-      '<div class="bar-price"><strong>' + precoDeCentavos(total) + "</strong><span>" +
-        qtdTotalCarrinho() + (qtdTotalCarrinho() === 1 ? " item" : " itens") + " no carrinho</span></div>" +
-      '<button class="btn btn-primary" type="button" data-action="ir-checkout">Finalizar compra</button>';
+      '</div><div class="summary-col">' + htmlResumo(itensCarrinho(), total, checkout.entrega) +
+        '<div class="summary-action">' +
+          '<button class="btn btn-primary" type="button" data-action="ir-checkout">Finalizar compra</button>' +
+        "</div></div></div>";
+    bar.innerHTML = "";
   }
 
   function campoCheckout(id, rotulo, valor, attrs, erro){
@@ -2742,16 +2748,16 @@
           ? '<div class="checkout-alt"><button class="btn btn-ghost" type="button" data-action="finalizar-wa">' +
             "Prefiro finalizar pelo WhatsApp</button></div>"
           : "") +
-      "</div>" + htmlResumo(itensCarrinho(), total, checkout.entrega) + "</div>";
-
-    bar.innerHTML =
-      '<div class="bar-price"><strong>' + precoDeCentavos(total) + "</strong><span>Total dos produtos</span></div>" +
-      '<button class="btn btn-primary" type="button" data-action="finalizar"' +
-        (enviandoPedido ? " disabled" : "") + ">" +
-        (enviandoPedido
-          ? '<span class="spinner" aria-hidden="true"></span> Gerando teu Pix...'
-          : pixAutomatico ? "Pagar com Pix" : "Finalizar pelo WhatsApp") +
-      "</button>";
+      '</div><div class="summary-col">' + htmlResumo(itensCarrinho(), total, checkout.entrega) +
+        '<div class="summary-action">' +
+          '<button class="btn btn-primary" type="button" data-action="finalizar"' +
+            (enviandoPedido ? " disabled" : "") + ">" +
+            (enviandoPedido
+              ? '<span class="spinner" aria-hidden="true"></span> Gerando teu Pix...'
+              : pixAutomatico ? "Pagar com Pix" : "Finalizar pelo WhatsApp") +
+          "</button>" +
+        "</div></div></div>";
+    bar.innerHTML = "";
 
     const form = $("checkoutForm");
     if (form) form.addEventListener("submit", function(ev){ ev.preventDefault(); finalizarPedido(); });
