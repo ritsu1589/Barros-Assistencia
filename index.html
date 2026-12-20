@@ -1523,16 +1523,16 @@
      dela aqui, ex.:
        "https://kwghnsaarfbdmccxedty.supabase.co/functions/v1/checkout-pix"
      Contrato que o site espera da função:
-       POST { itens:[{id,nome,preco,qtd}], cliente:{nome,whatsapp,email},
-              entrega:{tipo:"entrega"|"retirada",endereco,complemento,obs},
-              total }
-         -> { payment_id, qr_code (Pix copia e cola),
-              qr_code_base64 (imagem do QR), expires_at, status }
-       POST { action:"status", payment_id } -> { status }
+       POST { acao:"criar", itens:[{id,nome,preco,qtd}],
+              cliente:{nome,whatsapp,email},
+              entrega:{tipo:"entrega"|"retirada",endereco,complemento,obs} }
+         -> { pagamento_id, status, qr_code (Pix copia e cola),
+              qr_code_base64 (imagem do QR), expira_em, total }
+       POST { acao:"status", pagamento_id } -> { status, detalhe }
          ("approved" quando o Pix cai; "pending" enquanto aguarda)
      Enquanto a URL estiver vazia, o "finalizar compra" abre o WhatsApp
      com o pedido completo — a venda nunca fica travada. */
-  const CHECKOUT_FUNCTION_URL = "";
+  const CHECKOUT_FUNCTION_URL = "https://kwghnsaarfbdmccxedty.supabase.co/functions/v1/checkout-pix";
 
   const WHATSAPP_NUMERO = "5594991552341";        // DDI + DDD + número, só dígitos
   const INSTAGRAM_URL   = "https://www.instagram.com/ba_r_r";
@@ -2942,7 +2942,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
       body: JSON.stringify({
-        itens: itens, cliente: cliente, entrega: entrega, total: totalCent / 100
+        acao: "criar", itens: itens, cliente: cliente, entrega: entrega
       })
     }, 25000).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(dados){
@@ -2950,19 +2950,21 @@
         return dados;
       });
     }).then(function(dados){
-      const copia = dados.qr_code || dados.pix_copia_e_cola || dados.copia_e_cola || dados.qrCode || "";
-      let qr = dados.qr_code_base64 || dados.qr_image || dados.qrCodeBase64 || "";
+      const copia = dados.qr_code || "";
+      let qr = dados.qr_code_base64 || "";
       if (qr && qr.indexOf("data:") !== 0 && qr.indexOf("http") !== 0) {
         qr = "data:image/png;base64," + String(qr).replace(/\s/g, "");
       }
       if (!copia && !qr) throw new Error("sem código Pix");
-      const expira = Date.parse(dados.expires_at || dados.expira_em || dados.expiration || "");
+      const expira = Date.parse(dados.expira_em || "");
+      const totalResposta = Number(dados.total);
       pagamento = {
-        id: dados.payment_id || dados.id || dados.pagamento_id || "",
+        id: dados.pagamento_id || "",
         copiaECola: copia, qrImagem: qr,
         expiraEm: isNaN(expira) ? Date.now() + 30 * 60 * 1000 : expira,
         status: String(dados.status || "pending").toLowerCase(),
-        totalCentavos: totalCent,
+        totalCentavos: isFinite(totalResposta) && totalResposta > 0
+          ? Math.round(totalResposta * 100) : totalCent,
         itens: itensCarrinho().map(function(i){ return Object.assign({}, i); }),
         cliente: cliente, entrega: entrega
       };
@@ -3019,7 +3021,7 @@
     fetchComPrazo(CHECKOUT_FUNCTION_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
-      body: JSON.stringify({ action: "status", payment_id: pagamento.id })
+      body: JSON.stringify({ acao: "status", pagamento_id: pagamento.id })
     }, 15000).then(function(res){
       if (!res.ok) throw new Error("status");
       return res.json();
