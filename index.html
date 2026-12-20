@@ -4,14 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151f19" />
-<meta name="description" content="BA_R_R Assistência Técnica: veja a vitrine de celulares, notebooks, peças e acessórios, ou peça orçamento de conserto em menos de um minuto." />
-<link rel="icon" href="data:," />
-<title>BA_R_R Assistência Técnica — Vitrine e orçamento</title>
+<meta name="theme-color" content="#151a18" />
+<meta name="description" content="Volk Digital: vitrine de celulares, notebooks, peças e acessórios com pagamento no Pix, e orçamento de conserto em menos de um minuto." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151a18'/%3E%3Cpath d='M32 14 40 18 52 4 50 24 58 30 50 34 54 44 42 42 32 60 22 42 10 44 14 34 6 30 14 24 12 4 24 18Z' fill='%23f2f5ee'/%3E%3Cpath d='M19 29l10 4-9 2zM45 29l-10 4 9 2z' fill='%23a8c3ae'/%3E%3Cpath d='M27 47h10l-5 6z' fill='%2307090b'/%3E%3C/svg%3E" />
+<title>Volk Digital — Vitrine e orçamento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   /* ============ TEMA ============ */
   :root{
@@ -371,6 +370,84 @@
   .cat-row button:active{transform:scale(.97)}
   .cat-row button[aria-pressed="true"]{background:var(--primary-fill);color:#fff;border-color:var(--primary-fill);
     box-shadow:0 8px 18px rgba(12,122,92,.24)}
+
+  /* ============ CAMADA DOPAMINÉRGICA (honesta) ============
+     Carrossel de destaques, urgência só de estoque real / peça
+     única, preço no Pix em destaque e micro-animação no carrinho.
+     Nada de desconto, contagem ou compra inventados. */
+  .offers{position:relative;margin-bottom:14px;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--primary-soft)}
+  .offers-track{display:flex;transition:transform .45s cubic-bezier(.22,.8,.28,1)}
+  .offer-slide{flex:0 0 100%;display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:center;
+    padding:22px 66px;min-height:196px;background:var(--primary-soft);visibility:hidden;transition:visibility 0s linear .45s}
+  .offer-slide.on{visibility:visible;transition-delay:0s}
+  .offer-slide.alt{background:var(--accent-soft)}
+  .offer-kicker{display:inline-flex;align-items:center;gap:7px;background:var(--card);color:var(--primary-strong);
+    font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .offer-slide.alt .offer-kicker{color:var(--accent)}
+  .offer-slide h2{font-size:clamp(20px,3.4vw,29px);line-height:1.16;letter-spacing:-.02em;margin:11px 0 8px;font-weight:800;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .offer-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .offer-actions .btn{min-height:50px;padding:11px 20px;border-radius:14px;font-size:15px}
+  .offer-photo{height:168px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;color:var(--primary)}
+  .offer-photo img{width:100%;height:100%;object-fit:contain;padding:10px}
+  .offer-photo svg{width:74px;height:74px}
+  .offer-photo .product-ref-badge{bottom:8px;left:8px}
+  .offers-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;
+    border:0;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#12211a;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .offers-btn.prev{left:10px}.offers-btn.next{right:10px}
+  .offers-btn:active{transform:translateY(-50%) scale(.94)}
+  .offers-dots{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;justify-content:center;gap:6px}
+  .offers-dots button{width:26px;height:26px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+  .offers-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(18,33,26,.3);
+    transition:width .25s ease,background .25s ease}
+  .offers-dots button.on::before{width:24px;background:var(--primary-fill)}
+  @media (max-width:640px){
+    .offer-slide{grid-template-columns:1fr 104px;gap:12px;padding:16px 15px 32px;min-height:168px}
+    .offer-slide h2{font-size:18px;margin:9px 0 6px}
+    .offer-slide .price-block .detail-price{font-size:22px}
+    .offer-slide .pix-chip{font-size:10.5px;padding:2px 7px}
+    .offer-actions{flex-wrap:nowrap;gap:7px}
+    .offer-actions .btn{flex:1 1 0;min-width:0;padding:10px 6px;font-size:13.5px;white-space:nowrap}
+    .offer-actions .btn svg{display:none}
+    .offer-photo{height:132px;border-radius:15px}
+    .offer-photo svg{width:52px;height:52px}
+    .offers-btn{display:none}
+    .offer-actions .btn{min-height:48px;padding:10px 15px;font-size:14px}
+  }
+  /* faixa de confiança: fatos reais (contagens vêm da vitrine) */
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+  @media (max-width:760px){.trust-strip{grid-template-columns:1fr 1fr}}
+  .trust-pill{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:15px;padding:10px 13px;font-size:13px;font-weight:700;line-height:1.35;box-shadow:var(--shadow-sm)}
+  .trust-pill svg{flex:none;color:var(--primary-strong)}
+  .trust-pill b{color:var(--primary-strong)}
+  /* preço no Pix em destaque (+ preço antigo riscado só se for real) */
+  .price-block{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:0 0 5px}
+  .price-old{color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:line-through}
+  .price-off{background:var(--accent-fill);color:#fff;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+  .pix-chip{display:inline-flex;align-items:center;gap:4px;background:var(--primary-soft);color:var(--primary-strong);
+    font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;align-self:center}
+  .offer-slide .price-block .product-price,.offer-slide .price-block .detail-price{font-size:clamp(26px,4vw,36px)}
+  .detail-body .price-block{margin-bottom:2px}
+  /* urgência de estoque real */
+  .stock-chip{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);
+    font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;margin:0 0 9px;line-height:1.35}
+  .stock-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;
+    animation:stock-pulse 1.6s ease infinite}
+  @keyframes stock-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+  .detail-chips .stock-chip{margin:0;font-size:12.5px;padding:5px 12px}
+  /* micro-recompensa ao adicionar */
+  .btn-add-cart.added,.offer-actions .btn.added{background:var(--wa) !important;color:#fff !important;border-color:transparent !important}
+  .product.just-added{animation:card-pop .45s ease}
+  @keyframes card-pop{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+  .fly-item{position:fixed;z-index:200;pointer-events:none;border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(10,35,25,.35);background:#fff;display:grid;place-items:center;color:var(--primary)}
+  .fly-item img{width:100%;height:100%;object-fit:contain;padding:5px}
+  @media (prefers-reduced-motion:reduce){
+    .offers-track{transition:none}.stock-chip::before{animation:none}
+    .product.just-added{animation:none}.offers-dots button::before{transition:none}
+  }
   .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   @media (max-width:980px){.products-grid{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:720px){.products-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
@@ -419,7 +496,7 @@
   .product-ref-badge{position:absolute;bottom:8px;left:8px;z-index:2;background:rgba(18,33,26,.72);
     color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;line-height:1.35}
   .product-body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
-  .product-price{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 4px;line-height:1.2;letter-spacing:-.02em}
+  .product-price{font-size:22px;font-weight:800;color:var(--primary-strong);margin:0 0 4px;line-height:1.2;letter-spacing:-.02em}
   .product-body h3{margin:0 0 5px;font-size:14.5px;line-height:1.4;font-weight:700;color:var(--ink)}
   .product-desc{margin:0 0 13px;font-size:13px;line-height:1.5;color:var(--muted);
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -491,7 +568,7 @@
     padding:5px 12px;border-radius:999px}
   .detail-chip.accent{background:var(--accent-soft);color:var(--accent)}
   .detail-body h2{font-size:clamp(24px,4.5vw,34px);line-height:1.16;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;outline:none}
-  .detail-price{font-size:clamp(28px,5vw,38px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
+  .detail-price{font-size:clamp(28px,5vw,38px);font-weight:800;color:var(--primary-strong);letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
   .detail-price-note{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   .detail-body h3{font-size:17px;margin:26px 0 10px;letter-spacing:-.01em}
   .detail-desc{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0;white-space:pre-line}
@@ -653,6 +730,68 @@
   .delivery-opt span{font-size:13px;line-height:1.45;display:block;margin-top:2px}
   .delivery-opt[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);
     box-shadow:0 0 0 1px var(--primary)}
+  .delivery-opt strong .fee-badge{display:inline-flex;align-items:center;margin-left:7px;padding:2px 9px;
+    border-radius:999px;background:var(--primary-fill);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
+  .delivery-opt strong .fee-badge.free{background:var(--accent-fill)}
+  /* motoboy: seletor de bairro de Itupiranga */
+  .bairro-box{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:15px}
+  .bairro-box[aria-invalid="true"]{border-color:var(--danger)}
+  /* campo compacto: toca e abre a lista de bairros pra escolher */
+  .bairro-select{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;
+    padding:13px 16px;margin-top:9px;border-radius:15px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--muted);font-weight:700;font-size:15.5px;text-align:left;
+    transition:border-color .15s ease,box-shadow .15s ease}
+  .bairro-select:hover{border-color:var(--primary)}
+  .bairro-select .bairro-atual{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bairro-select.tem-bairro{color:var(--ink)}
+  .bairro-select svg{flex:none;color:var(--primary-strong);transition:transform .2s ease}
+  .bairro-select[aria-expanded="true"]{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+  .bairro-select[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .bairro-list{display:grid;gap:4px;margin-top:9px;background:var(--card);
+    border:1.5px solid var(--line);border-radius:15px;padding:6px;
+    max-height:322px;overflow-y:auto;overscroll-behavior:contain;
+    animation:bairro-list-in .18s ease both}
+  @keyframes bairro-list-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .bairro-option{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+    padding:11px 14px;border:0;border-radius:11px;background:transparent;color:var(--ink);
+    font-weight:600;font-size:15px;text-align:left;transition:background .12s ease}
+  .bairro-option:hover{background:var(--bg-soft)}
+  .bairro-option .check{margin-left:auto;flex:none;color:transparent;font-weight:800}
+  .bairro-option .check::after{content:"✓"}
+  .bairro-option[aria-selected="true"]{background:var(--primary-soft);color:var(--primary-strong);font-weight:800}
+  .bairro-option[aria-selected="true"] .check{color:var(--primary-strong)}
+  @media (prefers-reduced-motion:reduce){
+    .bairro-list{animation:none}.bairro-select svg{transition:none}
+  }
+  .bairro-note{color:var(--muted);font-size:13px;line-height:1.55;margin:11px 0 0}
+  .bairro-note b{color:var(--primary-strong)}
+  .free-progress{height:8px;border-radius:999px;background:var(--bg-soft);overflow:hidden;margin-top:11px}
+  .free-progress i{display:block;height:100%;border-radius:999px;background:var(--primary-fill);
+    transition:width .3s ease}
+  @media (prefers-reduced-motion:reduce){.free-progress i{transition:none}}
+  /* endereço salvo neste aparelho (localStorage): resumo com botão
+     de editar/trocar, pra próxima compra vir preenchida */
+  .saved-box{background:var(--primary-soft);border:1.5px solid var(--primary);
+    border-radius:17px;padding:16px 18px;display:grid;gap:12px}
+  .saved-head{display:flex;gap:11px;align-items:flex-start}
+  .saved-head svg{flex:none;color:var(--primary-strong);margin-top:1px}
+  .saved-head strong{display:block;font-size:15.5px;line-height:1.35}
+  .saved-head span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:2px}
+  .saved-lines{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;font-size:14.5px;line-height:1.6}
+  .saved-lines strong{display:block;font-size:15.5px}
+  .saved-lines span{color:var(--muted);display:block;word-break:break-word}
+  .saved-actions{display:flex;flex-wrap:wrap;gap:9px}
+  .saved-actions .btn{min-height:50px;padding:11px 18px;border-radius:14px;font-size:14.5px;flex:1 1 auto}
+  .saved-actions .btn-apagar{flex:0 1 auto;color:var(--danger)}
+  .saved-actions .btn-apagar:hover{border-color:var(--danger);color:var(--danger)}
+  @media (max-width:440px){.saved-actions .btn{flex:1 1 100%}}
+  .save-note{display:flex;gap:11px;align-items:flex-start;background:var(--bg);
+    border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;
+    font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .save-note svg{flex:none;color:var(--primary-strong);margin-top:1px}
+  .save-note b{color:var(--ink)}
+  .summary-line .vl.free{color:var(--primary-strong);font-weight:800}
   .pix-box{display:flex;gap:13px;align-items:flex-start;background:var(--primary-soft);
     border:1px solid var(--line);border-radius:17px;padding:16px 18px;font-size:14.5px;line-height:1.55}
   .pix-box svg{flex:none;color:var(--primary-strong);margin-top:1px}
@@ -835,6 +974,707 @@
     .product:hover{transform:none}
     .spinner{animation-duration:1.6s}
   }
+  /* ============================================================
+     VOLK DIGITAL — identidade: obsidiana + verde-volt + prata.
+     Lobo geométrico, garras (três cortes) e movimento em tudo
+     que dá pra tocar. Mesma estrutura e funções de antes.
+     ============================================================ */
+  :root{
+    --bg:#eef1e9; --bg-soft:#e0e7d6; --card:#ffffff;
+    --ink:#0a0f0c; --muted:#55645a; --line:#d5ddcb;
+    --primary:#4d7c0f; --primary-strong:#3f6212; --primary-soft:#eef8d8;
+    --primary-fill:#a3e635; --primary-fill-strong:#84cc16;
+    --accent:#b45309; --accent-soft:#fdf0dc; --accent-fill:#d97706;
+    --wa:#159947; --wa-strong:#0f7a3e;
+    --bubble:#e7f6cf; --danger:#b42318;
+    --volt:#a3e635; --volt-ink:#131a05; --obsidian:#07090b;
+    --dot:rgba(10,15,12,.07);
+    --shadow-sm:0 1px 2px rgba(10,20,8,.05),0 8px 22px rgba(10,20,8,.06);
+    --shadow:0 2px 6px rgba(10,20,8,.06),0 22px 44px rgba(10,20,8,.13);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#07090b; --bg-soft:#121a12; --card:#11171c;
+      --ink:#f2f5ee; --muted:#a5b3a4; --line:#26312a;
+      --primary:#bef264; --primary-strong:#d9f99d; --primary-soft:#1d2c11;
+      --primary-fill:#a3e635; --primary-fill-strong:#bef264;
+      --accent:#fbbf24; --accent-soft:#2e2307; --accent-fill:#d97706;
+      --bubble:#1d3312; --danger:#ff8a7a;
+      --dot:rgba(242,245,238,.055);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28);
+      --shadow:0 2px 6px rgba(0,0,0,.32),0 22px 44px rgba(0,0,0,.45);
+    }
+  }
+  html{scroll-padding-top:196px}
+  body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(circle at 1px 1px,var(--dot) 1.2px,transparent 0);
+    background-size:26px 26px}
+  h1,h2,h3,.btn,.main-action strong,.product-price,.detail-price,.cart-title,
+  .quiz-q,.brand strong,.cat-row button,.offer-slide h2,.summary-total strong{
+    font-family:"Archivo","Manrope",system-ui,sans-serif}
+  ::selection{background:var(--volt);color:var(--volt-ink)}
+  :focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--primary) 55%,var(--bg-soft));
+    border-radius:99px;border:3px solid var(--bg)}
+
+  /* ---------- botões: brilho que atravessa + toque elástico ---------- */
+  .btn{position:relative;overflow:hidden;border-radius:16px;font-weight:800;
+    transition:background .18s ease,border-color .18s ease,color .18s ease,
+      transform .16s cubic-bezier(.34,1.8,.5,1),box-shadow .2s ease}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+    transform:skewX(-22deg);transition:left .5s ease;pointer-events:none}
+  .btn:hover::after{left:125%}
+  .btn:active{transform:scale(.955)}
+  .btn-primary{background:linear-gradient(135deg,#bef264,var(--volt) 55%,#84cc16);
+    color:var(--volt-ink);box-shadow:0 10px 26px rgba(132,204,22,.35)}
+  .btn-primary:hover{background:linear-gradient(135deg,#d9f99d,#bef264 55%,var(--volt));
+    box-shadow:0 14px 32px rgba(132,204,22,.45)}
+  .btn-wa{box-shadow:0 10px 26px rgba(21,153,71,.3)}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary-strong);
+    transform:translateY(-1px)}
+  .ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+    background:rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(0);
+    animation:ripple-go .55s ease-out forwards}
+  @keyframes ripple-go{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  /* ---------- topo obsidiana com o lobo ---------- */
+  header{background:rgba(7,9,11,.93);border-bottom:1px solid rgba(163,230,53,.28);
+    box-shadow:0 18px 44px rgba(0,0,0,.35);color:#f2f5ee}
+  header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      repeating-linear-gradient(115deg,transparent 0 118px,rgba(163,230,53,.05) 118px 120px,transparent 120px 240px)}
+  header .wrap{position:relative}
+  .nav{padding:14px 0 12px}
+  .brand{gap:13px}
+  .brand-mark{width:56px;height:56px;border-radius:0;background:none;box-shadow:none;
+    filter:drop-shadow(0 6px 16px rgba(163,230,53,.35));transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+  .brand:hover .brand-mark{transform:rotate(-4deg) scale(1.07)}
+  .wolf-logo{width:100%;height:100%;display:block}
+  .wolf-eyes{transition:transform .18s ease-out}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand strong{font-size:27px;font-weight:900;font-style:italic;letter-spacing:.14em;color:#fff}
+  .brand-sub{font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;
+    letter-spacing:.52em;text-transform:uppercase;color:var(--volt);margin-top:4px}
+  .claw{display:inline-flex;gap:5px;align-items:flex-start;margin-left:4px}
+  .claw i{display:block;width:4px;height:27px;border-radius:99px;transform:skewX(-18deg);
+    background:linear-gradient(180deg,var(--volt),rgba(163,230,53,.15))}
+  .claw i:nth-child(2){height:34px}
+  .claw i:nth-child(3){height:22px}
+  .brand-tag{margin-left:14px;padding-left:16px;border-left:1px solid rgba(255,255,255,.16);
+    font-size:11.5px;font-weight:700;line-height:1.5;color:#aebba9;white-space:nowrap}
+  .contact-chip{background:rgba(255,255,255,.06);color:#f2f5ee;
+    border:1.5px solid rgba(255,255,255,.22);font-family:"Archivo",sans-serif;font-weight:800;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .16s cubic-bezier(.34,1.8,.5,1)}
+  .contact-chip:hover{background:rgba(163,230,53,.16);border-color:var(--volt);color:#fff}
+  .contact-chip[aria-current="page"]{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+  .cart-btn{background:var(--volt);color:var(--volt-ink);border-color:transparent;
+    box-shadow:0 10px 24px rgba(163,230,53,.35)}
+  .cart-btn:hover{border-color:transparent;transform:translateY(-2px) rotate(-4deg)}
+  .cart-badge{background:#fff;color:#0a0f0c;border-color:var(--obsidian)}
+  .main-actions{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+    border-radius:23px;margin-bottom:15px}
+  .main-action{position:relative;overflow:hidden;color:#aebba9;border-radius:17px;
+    transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .16s cubic-bezier(.34,1.8,.5,1)}
+  .main-action strong{color:#fff;font-weight:900;font-style:italic;letter-spacing:.01em}
+  .main-action svg{background:rgba(255,255,255,.09);color:var(--volt);box-shadow:none;
+    transition:transform .3s cubic-bezier(.34,1.8,.5,1),background .2s ease,color .2s ease}
+  .main-action:hover{background:rgba(255,255,255,.09)}
+  .main-action:hover svg{transform:rotate(-6deg) scale(1.1)}
+  .main-action[aria-current="page"]{
+    background:linear-gradient(120deg,#d9f99d,var(--volt) 55%,#84cc16);
+    color:rgba(19,26,5,.75);box-shadow:0 14px 34px rgba(163,230,53,.4)}
+  .main-action[aria-current="page"] strong{color:var(--volt-ink)}
+  .main-action[aria-current="page"] svg{background:var(--obsidian);color:var(--volt)}
+  .main-action[aria-current="page"]::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:40%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:skewX(-22deg);animation:shine-loop 2.8s ease-in-out infinite;pointer-events:none}
+  @keyframes shine-loop{0%,55%{left:-70%}90%,100%{left:130%}}
+  @media (max-width:900px){.brand-tag{display:none}}
+  @media (max-width:760px){
+    .brand-mark{width:48px;height:48px}
+    .brand strong{font-size:22px}
+    .brand-sub{font-size:10.5px;letter-spacing:.46em}
+    .claw{display:none}
+  }
+  @media (max-width:380px){
+    .brand{gap:9px}.brand-mark{width:43px;height:43px}
+    .brand strong{font-size:19px}.brand-sub{display:block;font-size:9.5px}
+  }
+
+  /* ---------- faixa que corre (marquee da marca) ---------- */
+  .ticker{overflow:hidden;background:var(--volt);color:var(--volt-ink);
+    border-bottom:2px solid var(--obsidian)}
+  .ticker-track{display:flex;width:max-content;animation:ticker-go 26s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-set{display:flex;align-items:center;gap:26px;padding:7px 13px 7px 26px;
+    font-family:"Archivo",sans-serif;font-weight:900;font-style:italic;font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .tick-star{font-style:normal;font-size:11px}
+  @keyframes ticker-go{to{transform:translateX(-50%)}}
+
+  /* ---------- títulos ---------- */
+  h1{font-weight:900;font-style:italic;letter-spacing:-.01em}
+  h1 .hl{color:var(--primary);position:relative;white-space:nowrap}
+  .sec-head h2{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.005em}
+  [data-panel]:not([hidden]){animation:panel-in .34s cubic-bezier(.22,1.1,.36,1) both}
+  @keyframes panel-in{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+
+  /* ---------- vitrine: produtos logo abaixo da faixa animada ---------- */
+  .shop-section{padding-top:16px}
+  @media (max-width:640px){.shop-section{padding-top:14px}}
+
+  /* ---------- carrossel de destaques: palco obsidiana ---------- */
+  .offers{border-radius:28px;border:1px solid rgba(163,230,53,.35);
+    box-shadow:0 26px 54px rgba(7,15,5,.28);background:var(--obsidian);margin-bottom:16px}
+  .offers-track{transition:transform .55s cubic-bezier(.22,1.15,.36,1)}
+  .offer-slide{position:relative;background:
+      repeating-linear-gradient(115deg,transparent 0 92px,rgba(163,230,53,.06) 92px 94px,transparent 94px 190px),
+      radial-gradient(560px 300px at 88% 8%,rgba(163,230,53,.22),transparent 62%),
+      linear-gradient(125deg,#0d130c,#07090b 58%,#101a0e);
+    color:#f2f5ee;padding:28px 74px 38px;min-height:230px}
+  .offer-slide.alt{background:
+      repeating-linear-gradient(115deg,transparent 0 92px,rgba(251,191,36,.07) 92px 94px,transparent 94px 190px),
+      radial-gradient(560px 300px at 88% 8%,rgba(251,191,36,.2),transparent 62%),
+      linear-gradient(125deg,#171106,#0b0906 58%,#171106)}
+  .offer-kicker{background:var(--volt);color:var(--volt-ink);font-family:"Archivo",sans-serif;
+    letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 20px rgba(163,230,53,.4)}
+  .offer-slide.alt .offer-kicker{background:#fbbf24;color:#241a02}
+  .offer-slide h2{color:#fff;font-weight:900;font-style:italic;font-size:clamp(23px,3.8vw,34px)}
+  .offer-slide .detail-price{color:var(--volt);font-weight:900;font-style:italic}
+  .offer-slide.alt .detail-price{color:#fcd34d}
+  .offer-slide .price-old{color:#aebba9}
+  .offer-slide .pix-chip{background:rgba(163,230,53,.18);color:#d9f99d}
+  .offer-slide .stock-chip{background:rgba(251,191,36,.16);color:#fcd34d}
+  .offer-slide .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .offer-slide .btn-ghost:hover{border-color:#fff;color:#fff}
+  .offer-photo{height:186px;border-radius:22px;transform:rotate(2.5deg);
+    box-shadow:0 26px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+  .offer-slide.on .offer-photo{animation:photo-float 3.6s ease-in-out infinite}
+  @keyframes photo-float{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(1deg) translateY(-8px)}}
+  .offer-slide.on h2,.offer-slide.on .price-block,.offer-slide.on .offer-actions,.offer-slide.on .offer-kicker{
+    animation:slide-pop .55s cubic-bezier(.22,1.3,.36,1) both}
+  .offer-slide.on .price-block{animation-delay:.07s}
+  .offer-slide.on .offer-actions{animation-delay:.14s}
+  @keyframes slide-pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .offers-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:background .18s ease,transform .16s cubic-bezier(.34,1.8,.5,1)}
+  .offers-btn:hover{background:var(--volt);color:var(--volt-ink)}
+  .offers-dots button{position:relative;width:30px}
+  .offers-dots button::before{width:22px;background:rgba(255,255,255,.3)}
+  .offers-dots button.on::before{width:30px;background:rgba(255,255,255,.3)}
+  .offers-dots button.on::after{content:"";position:absolute;left:0;top:50%;margin-top:-4px;
+    width:30px;height:8px;border-radius:99px;background:var(--volt);
+    transform-origin:left;animation:dot-fill 4.5s linear both}
+  @keyframes dot-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (max-width:640px){
+    .offer-slide{grid-template-columns:minmax(0,1fr) 96px;padding:20px 16px 38px;min-height:190px}
+    .offer-slide>div{min-width:0}
+    .offer-photo{width:100%;height:140px;border-radius:17px}
+    .main-action .sub{font-size:11px;line-height:1.25}
+  }
+
+  /* ---------- confiança / busca / categorias ---------- */
+  .trust-pill{border-radius:17px;transition:transform .2s cubic-bezier(.34,1.8,.5,1),border-color .18s ease}
+  .trust-pill:hover{transform:translateY(-3px) rotate(-.5deg);border-color:var(--primary)}
+  .trust-pill svg{color:var(--primary)}
+  .search-row input{border-width:2px;font-weight:600;
+    transition:border-color .18s ease,box-shadow .2s ease,transform .2s ease}
+  .search-row input:focus{border-color:var(--volt);transform:scale(1.008);
+    box-shadow:0 0 0 5px color-mix(in srgb,var(--volt) 32%,transparent),0 16px 34px rgba(10,20,8,.12)}
+  .search-row svg{transition:color .18s ease,transform .25s cubic-bezier(.34,1.8,.5,1)}
+  .search-row:focus-within svg{color:var(--primary);transform:translateY(-50%) rotate(-10deg) scale(1.15)}
+  .cat-row button{font-weight:800;border-width:2px;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .16s cubic-bezier(.34,1.8,.5,1),box-shadow .2s ease}
+  .cat-row button:hover{transform:translateY(-2px)}
+  .cat-row button[aria-pressed="true"]{background:var(--obsidian);color:var(--volt);
+    border-color:var(--obsidian);box-shadow:0 12px 26px rgba(7,9,11,.3);
+    animation:chip-pop .38s cubic-bezier(.34,2,.5,1)}
+  @media (prefers-color-scheme:dark){
+    .cat-row button[aria-pressed="true"]{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+  }
+  @keyframes chip-pop{0%{transform:scale(.9)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+
+  /* ---------- cards de produto ---------- */
+  .product{border-radius:24px;animation:card-in .55s cubic-bezier(.22,1.25,.36,1) backwards;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:box-shadow .22s ease,border-color .18s ease}
+  .products-grid .product:nth-child(2){animation-delay:.05s}
+  .products-grid .product:nth-child(3){animation-delay:.1s}
+  .products-grid .product:nth-child(4){animation-delay:.15s}
+  .products-grid .product:nth-child(5){animation-delay:.2s}
+  .products-grid .product:nth-child(6){animation-delay:.25s}
+  .products-grid .product:nth-child(7){animation-delay:.3s}
+  .products-grid .product:nth-child(8){animation-delay:.35s}
+  .products-grid .product:nth-child(n+9){animation-delay:.4s}
+  @keyframes card-in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  @media (hover:hover){
+    .product:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);
+      box-shadow:0 28px 52px rgba(10,20,8,.18);border-color:var(--volt)}
+    .product:hover .product-photo>img,.product:hover .carousel-slide img{transform:scale(1.07)}
+  }
+  .product-photo>img,.carousel-slide img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .product-selo{background:var(--obsidian);color:var(--volt);font-family:"Archivo",sans-serif;
+    letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2.5deg);
+    box-shadow:0 10px 22px rgba(0,0,0,.28)}
+  .product-price{font-weight:900;font-style:italic;font-size:24px}
+  .product-body h3{font-weight:800}
+  .pix-chip{background:var(--primary-soft);color:var(--primary-strong)}
+  .product .product-actions .btn-add-cart{background:var(--obsidian);color:var(--volt);
+    box-shadow:0 10px 24px rgba(7,9,11,.28);font-family:"Archivo",sans-serif}
+  .product .product-actions .btn-add-cart:hover{background:#16210f}
+  @media (prefers-color-scheme:dark){
+    .product .product-actions .btn-add-cart{background:var(--volt);color:var(--volt-ink)}
+    .product .product-actions .btn-add-cart:hover{background:#bef264}
+  }
+  .add-qty{background:var(--volt);color:var(--volt-ink)}
+  .btn-add-cart.added{background:var(--wa) !important;color:#fff !important}
+  .empty-state{border-radius:24px}
+
+  /* ---------- quiz de orçamento ---------- */
+  .quote-form{border-radius:28px;border-width:1.5px}
+  .quiz-q{font-weight:900;font-style:italic}
+  .progress-bar{height:10px}
+  .progress-fill{background:repeating-linear-gradient(115deg,var(--volt) 0 16px,#84cc16 16px 32px);
+    background-size:200% 100%;animation:progress-flow 1.1s linear infinite;
+    transition:width .45s cubic-bezier(.22,1.2,.36,1)}
+  @keyframes progress-flow{to{background-position:-45px 0}}
+  .quiz-dots span.on{background:var(--volt);box-shadow:0 0 0 4px color-mix(in srgb,var(--volt) 30%,transparent)}
+  .quiz-progress-label b{color:var(--primary)}
+  .pick,.svc{border-radius:19px;border-width:2px;
+    transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .2s ease,
+      transform .16s cubic-bezier(.34,1.8,.5,1)}
+  .pick:hover,.svc:hover{transform:translateY(-3px)}
+  .pick svg,.svc svg{transition:transform .3s cubic-bezier(.34,2,.5,1)}
+  .pick:hover svg,.svc:hover svg{transform:scale(1.18) rotate(-6deg)}
+  .pick[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--volt);
+    box-shadow:0 0 0 2px var(--volt),0 14px 30px rgba(132,204,22,.25);
+    animation:chip-pop .38s cubic-bezier(.34,2,.5,1)}
+  .svc[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill),0 14px 30px rgba(217,119,6,.22);
+    animation:chip-pop .38s cubic-bezier(.34,2,.5,1)}
+  .seg button[aria-pressed="true"]{background:var(--obsidian);color:var(--volt);border-color:var(--obsidian);
+    animation:chip-pop .38s cubic-bezier(.34,2,.5,1)}
+  @media (prefers-color-scheme:dark){
+    .seg button[aria-pressed="true"]{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+  }
+  input[type="text"],input[type="tel"],input[type="search"],input[type="email"],
+  input[type="password"],input[type="url"],textarea,select{border-width:2px;border-radius:16px}
+  input:focus,textarea:focus,select:focus{border-color:var(--volt);
+    box-shadow:0 0 0 5px color-mix(in srgb,var(--volt) 30%,transparent)}
+  .bubble{border-radius:8px 22px 22px 22px}
+  .success-icon{background:var(--volt);color:var(--volt-ink);
+    animation:success-pop .6s cubic-bezier(.34,2,.5,1) both}
+  @keyframes success-pop{from{transform:scale(.4) rotate(-14deg)}to{transform:scale(1) rotate(0)}}
+
+  /* ---------- blocos de conteúdo ---------- */
+  .trust-grid{background:linear-gradient(130deg,var(--primary-soft),var(--card));
+    border-radius:26px;border-width:1.5px}
+  .trust-item svg{border-radius:15px;color:var(--primary-strong)}
+  .how-card,.work-card,.quote-card,.info-card,.contact-card{border-radius:24px;
+    transition:transform .22s cubic-bezier(.34,1.6,.5,1),box-shadow .22s ease,border-color .18s ease}
+  .how-card:hover,.work-card:hover,.quote-card:hover,.contact-card:hover{
+    transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--shadow);border-color:var(--volt)}
+  .how-card .n{background:var(--obsidian);color:var(--volt);font-family:"Archivo",sans-serif;
+    font-weight:900;font-style:italic;transform:rotate(-6deg)}
+  .ph-1{background:linear-gradient(135deg,#16210f,#4d7c0f)}
+  .ph-2{background:linear-gradient(135deg,#0b1220,#155e75)}
+  .ph-3{background:linear-gradient(135deg,#241a02,#d97706)}
+  .ph-4{background:linear-gradient(135deg,#101a0e,#65a30d)}
+  .ph-5{background:linear-gradient(135deg,#06231f,#0d9488)}
+  .ph-6{background:linear-gradient(135deg,#1c1206,#ca8a04)}
+  .work-photo svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+  .work-card:hover .work-photo svg{transform:scale(1.14) rotate(-5deg)}
+  details{border-radius:20px;border-width:1.5px}
+  summary::after{background:var(--primary-soft);color:var(--primary-strong);
+    font-family:"Archivo",sans-serif;font-weight:900;transition:transform .3s cubic-bezier(.34,1.8,.5,1)}
+  details[open] summary::after{background:var(--volt);color:var(--volt-ink);transform:rotate(180deg)}
+  .reveal{opacity:0;transform:translateY(26px)}
+  .reveal.in{opacity:1;transform:none;
+    transition:opacity .6s ease,transform .6s cubic-bezier(.22,1.2,.36,1)}
+
+  /* ---------- detalhe / carrinho / checkout ---------- */
+  .detail-overlay{animation:detail-in .32s cubic-bezier(.22,1.15,.36,1) both}
+  @keyframes detail-in{from{opacity:0;transform:translateY(34px) scale(.99)}to{opacity:1;transform:none}}
+  .detail-back{background:var(--obsidian);color:var(--volt);font-family:"Archivo",sans-serif}
+  @media (prefers-color-scheme:dark){.detail-back{background:var(--volt);color:var(--volt-ink)}}
+  .detail-body h2{font-weight:900;font-style:italic}
+  .detail-price{font-weight:900;font-style:italic}
+  .detail-chip{background:var(--primary-soft);color:var(--primary-strong)}
+  .detail-thumbs button{border-radius:16px}
+  .detail-thumbs button.on{border-color:var(--volt);box-shadow:0 0 0 2px var(--volt)}
+  .detail-bar .bar-price strong{font-family:"Archivo",sans-serif;font-weight:900;font-style:italic}
+  .cart-fab{background:var(--obsidian);color:var(--volt);
+    box-shadow:0 20px 44px rgba(7,9,11,.42);font-family:"Archivo",sans-serif;
+    animation:fab-in .5s cubic-bezier(.34,1.9,.5,1) both}
+  .cart-fab:hover{background:#16210f}
+  .cart-fab .fab-qty{background:var(--volt);color:var(--volt-ink)}
+  @keyframes fab-in{from{opacity:0;transform:translateY(26px) scale(.85)}to{opacity:1;transform:none}}
+  .cart-toast{background:var(--obsidian);color:#f2f5ee;border:1px solid rgba(163,230,53,.4)}
+  .cart-toast button{background:var(--volt);color:var(--volt-ink)}
+  .cart-steps span.on{background:var(--obsidian);color:var(--volt);border-color:var(--obsidian)}
+  .cart-steps span.on b{background:var(--volt);color:var(--volt-ink)}
+  @media (prefers-color-scheme:dark){
+    .cart-steps span.on{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+    .cart-steps span.on b{background:var(--obsidian);color:var(--volt)}
+  }
+  .cart-item,.summary-card,.checkout-card{border-radius:22px}
+  .qty-stepper button{color:var(--primary-strong)}
+  .mobile-bar{border-radius:23px !important}
+
+  /* ---------- rodapé obsidiana ---------- */
+  footer{background:var(--obsidian);border-top:2px solid var(--volt);color:#aebba9}
+  .foot p{color:#aebba9}
+  .foot a{color:var(--volt)}
+  .foot-brand{display:flex;align-items:center;gap:14px}
+  .wolf-foot{width:52px;height:52px;flex:none}
+  .foot-brand strong{font-family:"Archivo",sans-serif;font-weight:900;font-style:italic;
+    letter-spacing:.12em;font-size:19px;color:#fff}
+  .foot-brand strong span{color:var(--volt);letter-spacing:.3em;font-size:13px;text-transform:uppercase}
+
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track,.offer-slide.on .offer-photo,.progress-fill,
+    .main-action[aria-current="page"]::after,.offers-dots button.on::after{animation:none}
+    .product,.cart-fab,.success-icon,.cat-row button[aria-pressed="true"],
+    .pick[aria-pressed="true"],.svc[aria-pressed="true"]{animation:none}
+    .reveal{opacity:1;transform:none}
+    .btn::after{display:none}
+    .brand-mark,.main-action svg,.trust-pill,.how-card,.work-card,.quote-card{transition:none}
+  }
+
+  /* ============================================================
+     VOLK PREMIUM SUAVE — camada de teste (2026-12-20).
+     Mesma estrutura, carrossel, marca e lobo; só a pele muda:
+     grafite + pérola + sálvia dessaturada + champanhe discreto,
+     brilhos difusos, hairlines e tipografia ereta.
+     Pra voltar atrás: apagar este bloco inteiro.
+     ============================================================ */
+  :root{
+    --bg:#f4f6f5; --bg-soft:#e9eeeb; --card:#fdfefe;
+    --ink:#171c1a; --muted:#5f6d65; --line:#dde4df;
+    --primary:#4f6f5b; --primary-strong:#3f5c4a; --primary-soft:#e8efe9;
+    --primary-fill:#4f6f5b; --primary-fill-strong:#3f5c4a;
+    --accent:#8a6d42; --accent-soft:#f3ecdf; --accent-fill:#8a6d42;
+    --wa:#2f7d52; --wa-strong:#276a45;
+    --bubble:#e9f0ea; --danger:#b42318;
+    --volt:#a8c3ae; --volt-ink:#1c2a20; --obsidian:#151a18;
+    --sage:#a8c3ae; --sage-soft:#c9dbc9; --champagne:#c9ab7c;
+    --glow-a:rgba(168,195,174,.20); --glow-b:rgba(201,171,124,.13);
+    --shadow-sm:0 1px 2px rgba(23,28,26,.04),0 10px 30px rgba(23,28,26,.05);
+    --shadow:0 2px 6px rgba(23,28,26,.04),0 28px 60px rgba(23,28,26,.10);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#101413; --bg-soft:#171d1a; --card:#1a211e;
+      --ink:#eef2ee; --muted:#a7b3aa; --line:#2a332e;
+      --primary:#a8c3ae; --primary-strong:#c9dbc9; --primary-soft:#22302a;
+      --primary-fill:#5c7a65; --primary-fill-strong:#6f927c;
+      --accent:#c9ab7c; --accent-soft:#2c261c; --accent-fill:#8a6d42;
+      --wa:#2f7d52; --wa-strong:#37915f;
+      --bubble:#22302a; --danger:#ff8a7a;
+      --glow-a:rgba(168,195,174,.12); --glow-b:rgba(201,171,124,.08);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.25);
+      --shadow:0 2px 6px rgba(0,0,0,.28),0 28px 60px rgba(0,0,0,.42);
+    }
+  }
+  body{background-color:var(--bg);background-image:
+      radial-gradient(900px 520px at 88% -6%,var(--glow-a),transparent 62%),
+      radial-gradient(760px 460px at -8% 12%,var(--glow-b),transparent 60%);
+    background-repeat:no-repeat}
+  ::selection{background:var(--sage);color:var(--volt-ink)}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+  /* tipografia ereta, sem grito */
+  h1,h2,.sec-head h2,.brand strong,.main-action strong,.ticker-set,
+  .offer-slide h2,.product-price,.detail-price,.quiz-q,.detail-body h2,
+  .detail-bar .bar-price strong,.how-card .n,.foot-brand strong,
+  .cart-title,.summary-total strong{font-style:normal}
+  h1{font-weight:800;letter-spacing:-.025em}
+  .sec-head h2{font-weight:800;text-transform:none;letter-spacing:-.02em}
+  .btn{font-weight:700;border-radius:14px;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,
+      transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+  .btn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+    transition:left .7s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(140deg,#5c7a65,#47634f);color:#f6f9f6;
+    box-shadow:0 12px 30px rgba(71,99,79,.26)}
+  .btn-primary:hover{background:linear-gradient(140deg,#67876f,#4f6f5b);
+    box-shadow:0 16px 36px rgba(71,99,79,.30)}
+  .btn-wa{box-shadow:0 12px 30px rgba(47,125,82,.24)}
+  .ripple{background:rgba(255,255,255,.35)}
+
+  /* topo grafite com vidro e brilho difuso */
+  header{background:rgba(21,26,24,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 50px rgba(16,20,19,.22)}
+  header::before{opacity:1;background:
+      radial-gradient(520px 200px at 12% -40%,rgba(168,195,174,.16),transparent 65%),
+      radial-gradient(460px 200px at 92% -30%,rgba(201,171,124,.10),transparent 65%)}
+  .brand-mark{filter:drop-shadow(0 8px 22px rgba(168,195,174,.28));
+    transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .brand:hover .brand-mark{transform:scale(1.04)}
+  .brand strong{font-weight:800;letter-spacing:.20em;color:#f4f6f5}
+  .brand-sub{font-weight:700;letter-spacing:.50em;color:var(--sage)}
+  .claw i{width:3px;background:linear-gradient(180deg,var(--sage),rgba(168,195,174,.12))}
+  .brand-tag{color:#9aa8a0;border-left-color:rgba(255,255,255,.12)}
+  .contact-chip{background:rgba(255,255,255,.05);color:#eef2ee;font-weight:700;
+    border:1px solid rgba(255,255,255,.16);
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+  .contact-chip:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30)}
+  .contact-chip[aria-current="page"]{background:#eef2ee;color:#171c1a;border-color:#eef2ee}
+  .cart-btn{background:#eef2ee;color:#171c1a;
+    box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.10)}
+  .cart-btn:hover{transform:translateY(-1px)}
+  .cart-badge{background:var(--champagne);color:#241a08;border-color:#151a18}
+  .main-actions{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:20px}
+  .main-action{color:#9aa8a0;border-radius:15px;
+    transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+  .main-action strong{font-weight:800;color:#f4f6f5}
+  .main-action svg{background:rgba(255,255,255,.06);color:var(--sage);
+    transition:transform .35s cubic-bezier(.22,1,.36,1),background .25s ease,color .25s ease}
+  .main-action:hover{background:rgba(255,255,255,.07)}
+  .main-action:hover svg{transform:scale(1.06)}
+  .main-action[aria-current="page"]{
+    background:linear-gradient(140deg,#f7f9f7,#dde6de);color:#5a6a60;
+    box-shadow:0 16px 38px rgba(168,195,174,.22)}
+  .main-action[aria-current="page"] strong{color:#171c1a}
+  .main-action[aria-current="page"] svg{background:#1d2521;color:var(--sage-soft)}
+  .main-action[aria-current="page"]::after{
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    animation-duration:4.6s}
+
+  /* faixa da marca: prata fosca, devagar */
+  .ticker{background:linear-gradient(90deg,#e6ebe7,#eef2ee 50%,#e6ebe7);
+    color:#3c4740;border-bottom:1px solid var(--line)}
+  .ticker-track{animation-duration:46s}
+  .ticker-set{font-weight:700;font-size:11.5px;letter-spacing:.24em;padding:9px 13px 9px 26px}
+  .tick-star{color:#8aa892}
+
+  /* carrossel: palco grafite com auréola sálvia/champanhe */
+  .offers{border-radius:26px;border:1px solid rgba(23,28,26,.10);
+    box-shadow:0 30px 70px rgba(23,28,26,.16)}
+  .offers-track{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .offer-slide{background:
+      radial-gradient(620px 340px at 88% 4%,rgba(168,195,174,.20),transparent 64%),
+      radial-gradient(480px 300px at 4% 108%,rgba(201,171,124,.12),transparent 62%),
+      linear-gradient(128deg,#232b27,#151a18 58%,#1d2521);
+    color:#eef2ee}
+  .offer-slide.alt{background:
+      radial-gradient(620px 340px at 88% 4%,rgba(201,171,124,.18),transparent 64%),
+      radial-gradient(480px 300px at 4% 108%,rgba(168,195,174,.10),transparent 62%),
+      linear-gradient(128deg,#28241d,#171512 58%,#221f19)}
+  .offer-kicker{background:rgba(255,255,255,.08);color:#d7e4d9;font-weight:700;
+    letter-spacing:.18em;border:1px solid rgba(255,255,255,.15);box-shadow:none;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .offer-slide.alt .offer-kicker{background:rgba(255,255,255,.08);color:#e6d5b3}
+  .offer-slide h2{color:#f7f9f7;font-weight:800;letter-spacing:-.02em}
+  .offer-slide .detail-price{color:var(--sage-soft);font-weight:800;font-style:normal}
+  .offer-slide.alt .detail-price{color:#e3cf9f}
+  .offer-slide .price-old{color:#9aa8a0}
+  .offer-slide .pix-chip{background:rgba(168,195,174,.14);color:#d7e4d9}
+  .offer-slide .stock-chip{background:rgba(201,171,124,.14);color:#e6d5b3}
+  .offer-slide .btn-ghost{border-color:rgba(255,255,255,.28)}
+  .offer-photo{transform:none;border-radius:20px;
+    box-shadow:0 30px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.10)}
+  .offer-slide.on .offer-photo{animation:photo-float 5s ease-in-out infinite}
+  @keyframes photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .offer-slide.on h2,.offer-slide.on .price-block,.offer-slide.on .offer-actions,.offer-slide.on .offer-kicker{
+    animation:slide-pop .6s cubic-bezier(.22,1,.36,1) both}
+  @keyframes slide-pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .offers-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);
+    transition:background .2s ease,color .2s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+  .offers-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+  .offers-dots button::before{background:rgba(255,255,255,.28)}
+  .offers-dots button.on::before{background:rgba(255,255,255,.28)}
+  .offers-dots button.on::after{background:var(--sage-soft)}
+
+  /* confiança / busca / categorias */
+  .trust-pill{border-radius:16px;box-shadow:var(--shadow-sm);
+    transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .2s ease}
+  .trust-pill:hover{transform:translateY(-2px);border-color:var(--sage)}
+  .search-row input{border-width:1px;box-shadow:var(--shadow-sm)}
+  .search-row input:focus{border-color:var(--sage);transform:none;
+    box-shadow:0 0 0 4px rgba(168,195,174,.22),0 18px 40px rgba(23,28,26,.08)}
+  .search-row:focus-within svg{color:var(--primary);transform:translateY(-50%) scale(1.08)}
+  .cat-row button{font-weight:700;border-width:1px;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,
+      transform .18s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+  .cat-row button:hover{transform:translateY(-1px);border-color:var(--sage)}
+  .cat-row button[aria-pressed="true"]{background:#1d2521;color:#eef2ee;border-color:#1d2521;
+    box-shadow:0 14px 32px rgba(23,28,26,.20)}
+  @media (prefers-color-scheme:dark){
+    .cat-row button[aria-pressed="true"]{background:#eef2ee;color:#171c1a;border-color:#eef2ee}
+  }
+  @keyframes chip-pop{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+
+  /* cards de produto */
+  .product{border-radius:22px;box-shadow:var(--shadow-sm);
+    animation:card-in .6s cubic-bezier(.22,1,.36,1) backwards;
+    transition:box-shadow .3s ease,border-color .25s ease}
+  @keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (hover:hover){
+    .product:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+      box-shadow:0 30px 60px rgba(23,28,26,.12);border-color:var(--sage)}
+    .product:hover .product-photo>img,.product:hover .carousel-slide img{transform:scale(1.035)}
+  }
+  .product-photo>img,.carousel-slide img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .product-selo{background:rgba(21,26,24,.82);color:#e6efe7;font-weight:700;
+    letter-spacing:.08em;transform:none;box-shadow:0 10px 24px rgba(0,0,0,.20);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .product-price{font-weight:800;font-size:23px;color:var(--ink)}
+  .pix-chip{background:var(--primary-soft);color:var(--primary-strong);font-weight:700}
+  .stock-chip{animation:none}
+  .stock-chip::before{animation-duration:2.6s}
+  .product .product-actions .btn-add-cart{background:#1d2521;color:#eef2ee;
+    box-shadow:0 12px 28px rgba(23,28,26,.20)}
+  .product .product-actions .btn-add-cart:hover{background:#2a342e}
+  @media (prefers-color-scheme:dark){
+    .product .product-actions .btn-add-cart{background:#eef2ee;color:#171c1a}
+    .product .product-actions .btn-add-cart:hover{background:#ffffff}
+  }
+  .add-qty{background:var(--sage);color:var(--volt-ink)}
+
+  /* orçamento */
+  .quote-form{border-radius:24px;border-width:1px;box-shadow:var(--shadow-sm)}
+  .quiz-q{font-weight:800;letter-spacing:-.02em}
+  .progress-bar{height:6px}
+  .progress-fill{background:linear-gradient(90deg,var(--sage),#6f927c);animation:none;
+    transition:width .5s cubic-bezier(.22,1,.36,1)}
+  .quiz-dots span.on{background:#6f927c;box-shadow:0 0 0 4px rgba(168,195,174,.25)}
+  .pick,.svc{border-radius:18px;border-width:1px;
+    transition:border-color .2s ease,background .2s ease,color .2s ease,box-shadow .25s ease,
+      transform .2s cubic-bezier(.22,1,.36,1)}
+  .pick:hover,.svc:hover{transform:translateY(-2px);border-color:var(--sage)}
+  .pick:hover svg,.svc:hover svg{transform:scale(1.08)}
+  .pick[aria-pressed="true"]{border-color:#6f927c;
+    box-shadow:0 0 0 1px #6f927c,0 16px 34px rgba(111,146,124,.18)}
+  .svc[aria-pressed="true"]{box-shadow:0 0 0 1px var(--accent),0 16px 34px rgba(138,109,66,.16)}
+  .seg button[aria-pressed="true"]{background:#1d2521;color:#eef2ee;border-color:#1d2521}
+  @media (prefers-color-scheme:dark){
+    .seg button[aria-pressed="true"]{background:#eef2ee;color:#171c1a;border-color:#eef2ee}
+  }
+  input[type="text"],input[type="tel"],input[type="search"],input[type="email"],
+  input[type="password"],input[type="url"],textarea,select{border-width:1px;border-radius:14px}
+  input:focus,textarea:focus,select:focus{border-color:var(--sage);
+    box-shadow:0 0 0 4px rgba(168,195,174,.22)}
+  .success-icon{background:var(--primary-soft);color:var(--primary-strong)}
+  @keyframes success-pop{from{transform:scale(.82)}to{transform:scale(1)}}
+
+  /* blocos de conteúdo */
+  .trust-grid{background:linear-gradient(135deg,var(--primary-soft),var(--card) 70%);
+    border-radius:24px;border-width:1px}
+  .how-card,.work-card,.quote-card,.info-card,.contact-card{border-radius:22px;
+    transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .25s ease}
+  .how-card:hover,.work-card:hover,.quote-card:hover,.contact-card:hover{
+    transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--sage)}
+  .how-card .n{background:#1d2521;color:var(--sage-soft);font-weight:800;transform:none}
+  .ph-1{background:linear-gradient(140deg,#2c3a31,#6f927c)}
+  .ph-2{background:linear-gradient(140deg,#26313a,#5d7a8a)}
+  .ph-3{background:linear-gradient(140deg,#38301f,#a98a58)}
+  .ph-4{background:linear-gradient(140deg,#2e3826,#7d9670)}
+  .ph-5{background:linear-gradient(140deg,#22332f,#5f8a7d)}
+  .ph-6{background:linear-gradient(140deg,#33291d,#9c7f52)}
+  .work-card:hover .work-photo svg{transform:scale(1.07)}
+  details{border-radius:18px;border-width:1px}
+  summary::after{font-weight:700}
+  details[open] summary::after{background:#1d2521;color:#eef2ee}
+  .reveal{transform:translateY(16px)}
+  .reveal.in{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+
+  /* detalhe / carrinho / checkout */
+  .detail-overlay{animation:detail-in .38s cubic-bezier(.22,1,.36,1) both}
+  @keyframes detail-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .detail-back{background:#1d2521;color:#eef2ee;font-weight:700}
+  @media (prefers-color-scheme:dark){.detail-back{background:#eef2ee;color:#171c1a}}
+  .detail-body h2{font-weight:800;letter-spacing:-.02em}
+  .detail-price{font-weight:800;color:var(--ink)}
+  .offer-slide .detail-price{color:var(--sage-soft)}
+  .offer-slide.alt .detail-price{color:#e3cf9f}
+  .detail-thumbs button.on{border-color:#6f927c;box-shadow:0 0 0 1px #6f927c}
+  .detail-bar{box-shadow:0 -18px 44px rgba(23,28,26,.10)}
+  .detail-bar .bar-price strong{font-weight:800}
+  .cart-fab{background:#1d2521;color:#eef2ee;font-weight:700;
+    box-shadow:0 22px 48px rgba(23,28,26,.30)}
+  .cart-fab:hover{background:#2a342e}
+  .cart-fab .fab-qty{background:rgba(255,255,255,.16);color:#eef2ee}
+  .cart-toast{background:#1d2521;color:#eef2ee;border:1px solid rgba(255,255,255,.12)}
+  .cart-toast button{background:#eef2ee;color:#171c1a}
+  .cart-steps span.on{background:#1d2521;color:#eef2ee;border-color:#1d2521}
+  .cart-steps span.on b{background:rgba(255,255,255,.16);color:#eef2ee}
+  @media (prefers-color-scheme:dark){
+    .cart-steps span.on{background:#eef2ee;color:#171c1a;border-color:#eef2ee}
+    .cart-steps span.on b{background:#1d2521;color:#eef2ee}
+  }
+  .mobile-bar{box-shadow:0 22px 50px rgba(23,28,26,.16)}
+
+  /* rodapé grafite */
+  footer{background:#141917;border-top:1px solid rgba(255,255,255,.08);color:#9aa8a0}
+  .foot p{color:#9aa8a0}
+  .foot a{color:var(--sage-soft)}
+  .foot-brand strong{font-weight:800;letter-spacing:.16em;color:#f4f6f5}
+  .foot-brand strong span{color:var(--sage);font-weight:700}
+
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track,.offer-slide.on .offer-photo,
+    .main-action[aria-current="page"]::after{animation:none}
+    .product,.cart-fab,.success-icon{animation:none}
+    .btn::after{display:none}
+  }
+
+  /* ============ BOTÕES DE COMPRA NO CELULAR ============
+     Adicionar e Comprar sem espremer: no detalhe, preço + quantidade +
+     WhatsApp ficam na primeira linha e os dois botões dividem a segunda
+     linha meio a meio, altos e com respiro pro texto. No carrossel de
+     destaques e nos cards da vitrine, o Adicionar ocupa a largura toda
+     do bloco, com o ícone de volta. */
+  @media (max-width:640px){
+    #detailBar{gap:10px;padding-inline:14px}
+    #detailBar .bar-price{order:1;flex:1 1 0;min-width:0}
+    #detailBar .bar-price span{max-width:100%}
+    #detailBar .qty-stepper{order:2;flex:none}
+    #detailBar .qty-stepper button{width:42px;height:44px}
+    #detailBar .btn-wa-icon{order:3;flex:none;width:52px;min-height:52px;padding:12px 0}
+    /* quebra de linha: Adicionar e Comprar ganham a segunda linha inteira */
+    #detailBar::before{content:"";order:4;flex:0 0 100%;height:0}
+    #detailBar .btn-add-detail,#detailBar .btn-buy-now{
+      order:5;flex:1 1 0;min-width:0;min-height:64px;
+      padding:12px;font-size:16px;white-space:nowrap}
+    /* "Comprar" em cima, "agora" embaixo, centralizado no meio do botão */
+    #detailBar .btn-buy-now{order:6;flex-direction:column;gap:1px;
+      font-size:17px;font-weight:800;line-height:1.12;text-align:center}
+    #detailBar .btn-buy-now span{display:block}
+    #detailBar .btn-add-detail svg{flex:none}
+    #detailBar>.btn[disabled]{order:5;flex:1 1 100%;min-height:56px}
+    .detail-inner{padding-bottom:calc(172px + var(--bottom-pad))}
+
+    .offer-slide{padding-bottom:38px}
+    .offer-actions{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:14px}
+    .offer-actions .btn{flex:none;width:100%;min-height:52px;
+      padding:13px 16px;font-size:15.5px;white-space:nowrap}
+    .offer-actions .btn svg{display:block;flex:none}
+  }
+  @media (max-width:720px){
+    .product-actions{flex-direction:column;gap:8px}
+    .product .product-actions .btn-add-cart{flex:none;width:100%;min-height:54px;
+      padding:14px 16px;gap:8px;font-size:15.5px;white-space:nowrap}
+    .product .product-actions .btn-add-cart svg{display:block;flex:none}
+    .product .product-actions .btn-wa-icon{flex:none;width:100%;min-height:48px;padding:12px 0}
+  }
+  @media (max-width:380px){
+    #detailBar .bar-price strong{font-size:19px}
+    #detailBar .qty-stepper button{width:38px}
+    #detailBar .qty-stepper .qty-num{min-width:30px}
+    #detailBar .btn-wa-icon{width:48px}
+    #detailBar .btn-add-detail{font-size:15.5px;padding:12px 8px}
+    #detailBar .btn-buy-now{font-size:16px;padding:10px 8px}
+  }
 </style>
 <noscript><style>[data-panel][hidden],.quiz-step[hidden]{display:block !important}.quiz-nav,.quiz-back,.mobile-bar,.cart-fab,.cart-toast,.cart-btn{display:none !important}</style></noscript>
 </head>
@@ -843,9 +1683,22 @@
 <header>
   <div class="wrap">
     <div class="nav">
-      <a class="brand" href="#vitrine" aria-label="BA_R_R Assistência Técnica — ir para a vitrine">
-        <span class="brand-mark" aria-hidden="true">BA</span>
-        <span><strong>BA_R_R</strong><span class="brand-sub">Assistência Técnica</span></span>
+      <a class="brand" href="#vitrine" aria-label="Volk Digital — ir para a vitrine">
+        <span class="brand-mark" aria-hidden="true"><svg class="wolf-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+          <path d="M32 14 40 18 52 4 50 24 58 30 50 34 54 44 42 42 32 60 22 42 10 44 14 34 6 30 14 24 12 4 24 18Z" fill="#f2f5ee"/>
+          <path d="M32 14 24 18 12 4 14 24 6 30 14 34 10 44 22 42 32 60Z" fill="#c3d0bf"/>
+          <path d="M16.5 11.5 22.5 19 17.5 24Z" fill="#a8c3ae"/>
+          <path d="M47.5 11.5 41.5 19 46.5 24Z" fill="#a8c3ae"/>
+          <g class="wolf-eyes" id="wolfEyes">
+            <path d="M18.5 29.5 29 33.5 20 35.5Z" fill="#6f927c"/>
+            <path d="M45.5 29.5 35 33.5 44 35.5Z" fill="#6f927c"/>
+          </g>
+          <path d="M27 46.5h10L32 52.5Z" fill="#0a0f0c"/>
+          <path d="M32 52.5v3.5M32 56l-4 2.5M32 56l4 2.5" stroke="#0a0f0c" stroke-width="1.8" stroke-linecap="round"/>
+        </svg></span>
+        <span class="brand-text"><strong>VOLK</strong><span class="brand-sub">Digital</span></span>
+        <span class="claw" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-tag">Celulares · Notebooks<br />Assistência técnica</span>
       </a>
       <a class="contact-chip" href="#contato" data-tab="contato">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -868,6 +1721,7 @@
     </nav>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-set"><span>Volk Digital</span><span class="tick-star" aria-hidden="true">✦</span><span>Celulares</span><span class="tick-star" aria-hidden="true">✦</span><span>Notebooks</span><span class="tick-star" aria-hidden="true">✦</span><span>Computadores</span><span class="tick-star" aria-hidden="true">✦</span><span>Assistência técnica</span><span class="tick-star" aria-hidden="true">✦</span><span>Vitrine</span><span class="tick-star" aria-hidden="true">✦</span><span>Orçamento</span><span class="tick-star" aria-hidden="true">✦</span><span>Pix</span><span class="tick-star" aria-hidden="true">✦</span></div><div class="ticker-set"><span>Volk Digital</span><span class="tick-star" aria-hidden="true">✦</span><span>Celulares</span><span class="tick-star" aria-hidden="true">✦</span><span>Notebooks</span><span class="tick-star" aria-hidden="true">✦</span><span>Computadores</span><span class="tick-star" aria-hidden="true">✦</span><span>Assistência técnica</span><span class="tick-star" aria-hidden="true">✦</span><span>Vitrine</span><span class="tick-star" aria-hidden="true">✦</span><span>Orçamento</span><span class="tick-star" aria-hidden="true">✦</span><span>Pix</span><span class="tick-star" aria-hidden="true">✦</span></div></div></div>
 
 <main>
 
@@ -1140,7 +1994,9 @@
   <div id="panel-vitrine" data-panel="vitrine">
     <section class="shop-section">
       <div class="wrap">
-        <h1 class="sr-only">Vitrine</h1>
+        <h1 class="sr-only">Vitrine Volk Digital</h1>
+        <div class="offers" id="offers" hidden aria-label="Produtos em destaque"></div>
+        <div class="trust-strip" id="trustStrip" aria-label="Por que comprar aqui"></div>
         <div class="shop-tools">
           <div class="search-row">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -1357,7 +2213,7 @@
 
 <footer>
   <div class="wrap foot">
-    <p><strong style="color:var(--ink)">BA_R_R Assistência Técnica</strong><br />Celulares · Notebooks · Computadores</p>
+    <div class="foot-brand"><svg class="wolf-logo wolf-foot" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 14 40 18 52 4 50 24 58 30 50 34 54 44 42 42 32 60 22 42 10 44 14 34 6 30 14 24 12 4 24 18Z" fill="#f2f5ee"/><path d="M32 14 24 18 12 4 14 24 6 30 14 34 10 44 22 42 32 60Z" fill="#c3d0bf"/><path d="M18.5 29.5 29 33.5 20 35.5Z M45.5 29.5 35 33.5 44 35.5Z" fill="#a8c3ae"/><path d="M27 46.5h10L32 52.5Z" fill="#0a0f0c"/></svg><p><strong>VOLK <span>Digital</span></strong><br />Celulares · Notebooks · Computadores</p></div>
     <p>WhatsApp <a data-wa-link href="https://wa.me/5594991552341" target="_blank" rel="noopener">(94) 99155-2341</a><br />
     Instagram <a href="https://www.instagram.com/ba_r_r" target="_blank" rel="noopener">@ba_r_r</a><br />
     <a href="#admin" style="color:var(--muted);font-size:12.5px;font-weight:600">Área do lojista</a></p>
@@ -1531,7 +2387,15 @@
      Contrato que o site espera da função:
        POST { acao:"criar", itens:[{id,nome,preco,qtd}],
               cliente:{nome,whatsapp,email},
-              entrega:{tipo:"entrega"|"retirada",endereco,complemento,obs} }
+              entrega:{tipo:"entrega"|"retirada",metodo:"motoboy"|"retirada",
+                       cidade,bairro,endereco,complemento,obs,
+                       taxa_centavos,subtotal_centavos} }
+     A taxa do motoboy vai também como item extra em "itens"
+     (id "entrega-motoboy"), pra entrar no valor do Pix gerado.
+     ATENÇÃO ao publicar a função segura (preço vindo do banco):
+     ela precisa calcular a taxa no servidor a partir de
+     entrega.bairro + subtotal e ignorar esse item extra, senão
+     recusa o pedido ou cobra sem a taxa.
          -> { pagamento_id, status, qr_code (Pix copia e cola),
               qr_code_base64 (imagem do QR), expira_em, total }
        POST { acao:"status", pagamento_id } -> { status, detalhe }
@@ -1539,6 +2403,21 @@
      Enquanto a URL estiver vazia, o "finalizar compra" abre o WhatsApp
      com o pedido completo — a venda nunca fica travada. */
   const CHECKOUT_FUNCTION_URL = "https://kwghnsaarfbdmccxedty.supabase.co/functions/v1/checkout-pix";
+
+  /* >>> ENTREGA DE MOTOBOY — ITUPIRANGA/PA <<<
+     Taxa fixa pra qualquer bairro urbano da cidade, já somada no
+     total antes do Pix. Compra pequena paga a taxa cheia; compra
+     grande (a partir do valor abaixo, só em produtos) entrega
+     grátis. Pra mudar valor ou bairros, mexe só aqui. */
+  const MOTOBOY_TAXA = 5.00;
+  const MOTOBOY_GRATIS_A_PARTIR_DE = 100.00;
+  const MOTOBOY_CIDADE = "Itupiranga/PA";
+  const MOTOBOY_BAIRROS = [
+    "Centro", "Murici", "Vitória", "Mutirão", "Caveirinha",
+    "12 de Outubro", "Bairro Novo", "Portelinha", "Cidade Nova",
+    "Piscinão", "Agrovila Castelo Branco",
+    "Outro bairro urbano de Itupiranga"
+  ];
 
   const WHATSAPP_NUMERO = "5594991552341";        // DDI + DDD + número, só dígitos
   const INSTAGRAM_URL   = "https://www.instagram.com/ba_r_r";
@@ -1752,7 +2631,7 @@
     const name   = nameInput.value.trim();
     const phone  = phoneInput.value.trim();
     const detail = detailInput.value.trim();
-    const lines = ["Olá! Vim pelo site da BA_R_R e quero um orçamento.", ""];
+    const lines = ["Olá! Vim pelo site da Volk Digital e quero um orçamento.", ""];
     if (name) lines.push("Nome: " + name);
     if (phone) lines.push("Meu WhatsApp: " + phone);
     lines.push("Aparelho: " + (state.device || "—"));
@@ -1892,8 +2771,8 @@
     setSending(true);
     const payload = {
       access_key: WEB3FORMS_KEY,
-      subject: "Novo pedido de orçamento — BA_R_R (" + state.service + ")",
-      from_name: "Site BA_R_R Assistência Técnica",
+      subject: "Novo pedido de orçamento — Volk Digital (" + state.service + ")",
+      from_name: "Site Volk Digital Assistência Técnica",
       nome: nameInput.value.trim() || "(não informado)",
       whatsapp_cliente: phoneInput.value.trim() || "(não informado)",
       aparelho: state.device,
@@ -1986,6 +2865,48 @@
     if (CONDICOES.indexOf(p.selo) >= 0) return p.selo;
     return "";
   }
+
+  /* ---- urgência e preço: só dado real ----
+     estoque/preco_antigo só existem se vierem do banco; sem eles,
+     nada é inventado. Seminovo é peça única (limite 1 na compra). */
+  function estoqueDe(p){
+    const v = (p.estoque != null) ? p.estoque : (p.quantidade != null ? p.quantidade : null);
+    if (v == null || v === "" || isNaN(Number(v))) return null;
+    return Math.max(0, Math.floor(Number(v)));
+  }
+  function ehUsado(p){ return String(p.condicao || "").indexOf("Usado") === 0; }
+  function limiteCompra(p){
+    const e = estoqueDe(p);
+    if (e != null) return e;
+    return ehUsado(p) ? 1 : 99;
+  }
+  function esgotadoDe(p){ return p.status === "ativo" && estoqueDe(p) === 0; }
+  function urgenciaDe(p){
+    if (p.status !== "ativo" || esgotadoDe(p)) return "";
+    const e = estoqueDe(p);
+    if (e === 1) return "Só 1 em estoque";
+    if (e != null && e <= 3) return "Só restam " + e + " em estoque";
+    if (ehUsado(p)) return "Peça única — seminovo";
+    return "";
+  }
+  function descontoDe(p){
+    const de = Number(p.precoAntigo) || 0, por = Number(p.preco) || 0;
+    if (de > por && por > 0) return Math.round((1 - por / de) * 100);
+    return 0;
+  }
+  function htmlPrecoPix(p, classe){
+    const off = descontoDe(p);
+    return '<div class="price-block">' +
+      (off ? '<span class="price-old">' + formatarPreco(Number(p.precoAntigo)) + "</span>" +
+             '<span class="price-off">-' + off + "%</span>" : "") +
+      '<span class="' + (classe || "product-price") + '">' + formatarPreco(Number(p.preco) || 0) + "</span>" +
+      '<span class="pix-chip">no Pix</span></div>';
+  }
+  function htmlUrgencia(p){
+    const u = urgenciaDe(p);
+    return u ? '<span class="stock-chip">' + escapar(u) + "</span>" : "";
+  }
+
   let produtosAtuais = PRODUTOS.map(function(p, i){
     const condicao = condicaoDe(p);
     const fotos = (p.fotos && p.fotos.length) ? p.fotos.slice() : (p.foto ? [p.foto] : []);
@@ -2053,7 +2974,150 @@
     const ref = fotosReferencia(p);
     return { fotos: ref, ilustrativas: ref.length > 0 };
   }
+
+  /* ============================================================
+     DESTAQUES (carrossel que gira sozinho) + FAIXA DE CONFIANÇA
+     Slides saem dos produtos reais da vitrine: desconto real,
+     estoque baixo e peça única têm prioridade. A faixa mostra
+     contagens reais da vitrine — nenhuma compra inventada.
+     ============================================================ */
+  let offersAtual = 0, offersTimer = null, offersPausado = false, offersChave = "";
+  function destaquesDaVitrine(){
+    return produtosAtuais
+      .filter(function(p){ return p.status === "ativo" && !esgotadoDe(p) && (Number(p.preco) || 0) > 0; })
+      .map(function(p){
+        let nota = 0;
+        if (descontoDe(p)) nota += 4;
+        const e = estoqueDe(p);
+        if (e != null && e <= 3) nota += 3;
+        if (ehUsado(p)) nota += 2;
+        if (fotosDoProduto(p).fotos.length) nota += 1;
+        return { p:p, nota:nota };
+      })
+      .sort(function(a, b){ return (b.nota - a.nota) || ((Number(b.p.preco) || 0) - (Number(a.p.preco) || 0)); })
+      .slice(0, 5).map(function(x){ return x.p; });
+  }
+  function renderConfianca(){
+    const ativos = produtosAtuais.filter(function(p){ return p.status === "ativo" && !esgotadoDe(p); }).length;
+    const vendidos = produtosAtuais.filter(function(p){ return p.status === "vendido"; }).length;
+    const check = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const escudo = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 9.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const pix = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2l8.8 8.8-8.8 8.8-8.8-8.8L12 3.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8.8L15.2 12 12 15.2 8.8 12 12 8.8z" fill="currentColor"/></svg>';
+    const caixa = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+    $("trustStrip").innerHTML =
+      '<span class="trust-pill">' + pix + "<span>Pagou no <b>Pix</b>, aprovou na hora</span></span>" +
+      '<span class="trust-pill">' + check + "<span>Produto <b>testado na entrega</b></span></span>" +
+      '<span class="trust-pill">' + escudo + "<span><b>" + GARANTIA_DIAS + " dias</b> de garantia nos reparos</span></span>" +
+      '<span class="trust-pill">' + caixa + "<span>" +
+        (vendidos > 0
+          ? "<b>" + vendidos + (vendidos === 1 ? " produto já vendido" : " produtos já vendidos") + "</b> por aqui"
+          : "<b>" + ativos + (ativos === 1 ? " produto disponível" : " produtos disponíveis") + "</b> agora") +
+      "</span></span>";
+  }
+  function offersIrPara(i){
+    const track = $("offers").querySelector(".offers-track");
+    if (!track) return;
+    const total = track.children.length;
+    offersAtual = ((i % total) + total) % total;
+    track.style.transform = "translateX(-" + (offersAtual * 100) + "%)";
+    Array.prototype.forEach.call(track.children, function(slide, j){
+      const ativo = j === offersAtual;
+      slide.classList.toggle("on", ativo);
+      slide.setAttribute("aria-hidden", ativo ? "false" : "true");
+      if ("inert" in slide) slide.inert = !ativo;
+      slide.querySelectorAll("button").forEach(function(b){ b.tabIndex = ativo ? 0 : -1; });
+    });
+    $("offers").querySelectorAll(".offers-dots button").forEach(function(d, j){
+      d.classList.toggle("on", j === offersAtual);
+      d.setAttribute("aria-current", j === offersAtual ? "true" : "false");
+    });
+  }
+  function offersAutoplay(){
+    clearInterval(offersTimer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    offersTimer = setInterval(function(){
+      const box = $("offers");
+      if (offersPausado || box.hidden || document.hidden) return;
+      if ($("panel-vitrine").hidden || detailAberto || cartAberto) return;
+      offersIrPara(offersAtual + 1);
+    }, 4500);
+  }
+  function renderOfertas(){
+    renderConfianca();
+    const lista = destaquesDaVitrine();
+    const chave = lista.map(function(p){
+      return p.id + ":" + p.preco + ":" + (estoqueDe(p) == null ? "" : estoqueDe(p));
+    }).join("|");
+    if (chave === offersChave) return; // busca/categoria não reinicia o carrossel
+    offersChave = chave;
+    const box = $("offers");
+    if (lista.length < 2) { box.hidden = true; box.innerHTML = ""; clearInterval(offersTimer); return; }
+    offersAtual = 0;
+    box.innerHTML =
+      '<div class="offers-track">' + lista.map(function(p, i){
+        const galeria = fotosDoProduto(p);
+        const foto = galeria.fotos[0];
+        const off = descontoDe(p);
+        return '<article class="offer-slide' + (i % 2 ? " alt" : "") + '">' +
+          "<div>" +
+            '<span class="offer-kicker">' + (off ? "Oferta · -" + off + "%" : "Em destaque") + "</span>" +
+            "<h2>" + escapar(p.nome) + "</h2>" +
+            htmlPrecoPix(p, "detail-price") +
+            htmlUrgencia(p) +
+            '<div class="offer-actions">' +
+              '<button class="btn btn-primary" type="button" data-offer-add="' + escapar(String(p.id)) + '">' +
+                '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17.5" cy="20" r="1.7" fill="currentColor"/><path d="M2.8 3.5h2.4l2.5 11.6a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7.5H6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                "<span>Adicionar</span></button>" +
+              '<button class="btn btn-ghost" type="button" data-offer-detail="' + escapar(String(p.id)) + '">Ver detalhes</button>' +
+            "</div></div>" +
+          '<div class="offer-photo">' +
+            (foto ? '<img src="' + escapar(foto) + '" alt="' + escapar(p.nome) + '" />' : (ICONES[p.icone] || ICONES.capa)) +
+            (galeria.ilustrativas && foto ? '<span class="product-ref-badge">Foto ilustrativa</span>' : "") +
+          "</div></article>";
+      }).join("") + "</div>" +
+      '<button class="offers-btn prev" type="button" data-offer-dir="-1" aria-label="Destaque anterior">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button class="offers-btn next" type="button" data-offer-dir="1" aria-label="Próximo destaque">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<span class="offers-dots">' + lista.map(function(_, i){
+        return '<button type="button" data-offer-slide="' + i + '" class="' + (i === 0 ? "on" : "") +
+          '" aria-label="Ver destaque ' + (i + 1) + ' de ' + lista.length + '"></button>';
+      }).join("") + "</span>";
+    box.hidden = false;
+    offersIrPara(0);
+    offersAutoplay();
+  }
+  (function ligarOfertas(){
+    const box = $("offers");
+    box.addEventListener("click", function(ev){
+      const add = ev.target.closest("[data-offer-add]");
+      const det = ev.target.closest("[data-offer-detail]");
+      const dir = ev.target.closest("[data-offer-dir]");
+      const dot = ev.target.closest("[data-offer-slide]");
+      function produto(id){ return produtosAtuais.filter(function(x){ return String(x.id) === id; })[0]; }
+      if (add) { const p = produto(add.getAttribute("data-offer-add"));
+        if (p) adicionarAoCarrinho(p, 1, { botao:add, origem:add.closest(".offer-slide") }); return; }
+      if (det) { const p = produto(det.getAttribute("data-offer-detail")); if (p) abrirDetalhe(p); return; }
+      if (dir) { offersIrPara(offersAtual + Number(dir.getAttribute("data-offer-dir"))); offersAutoplay(); return; }
+      if (dot) { offersIrPara(Number(dot.getAttribute("data-offer-slide"))); offersAutoplay(); }
+    });
+    ["mouseenter", "focusin", "touchstart"].forEach(function(ev){
+      box.addEventListener(ev, function(){ offersPausado = true; }, { passive:true });
+    });
+    ["mouseleave", "focusout", "touchend"].forEach(function(ev){
+      box.addEventListener(ev, function(){ offersPausado = false; }, { passive:true });
+    });
+    let inicioX = null;
+    box.addEventListener("pointerdown", function(ev){ inicioX = ev.clientX; });
+    box.addEventListener("pointerup", function(ev){
+      if (inicioX == null) return;
+      const dx = ev.clientX - inicioX; inicioX = null;
+      if (Math.abs(dx) > 42) { offersIrPara(offersAtual + (dx < 0 ? 1 : -1)); offersAutoplay(); }
+    });
+  })();
+
   function renderProdutos(){
+    renderOfertas();
     reconciliarCarrinho();
     const busca = semAcento($("searchInput").value.trim());
     const lista = produtosAtuais.filter(function(p){
@@ -2092,13 +3156,14 @@
       }
       const refIlustrativa = fotos.length === 0 && !!fotoReferencia(p);
       const vendido = p.status === "vendido";
-      const selo = vendido ? "Vendido" : (p.condicao || p.selo);
-      const msg = "Olá! Vim pelo site da BA_R_R e quero este produto da vitrine: " +
+      const esgotado = esgotadoDe(p);
+      const selo = vendido ? "Vendido" : esgotado ? "Esgotado" : (p.condicao || p.selo);
+      const msg = "Olá! Vim pelo site da Volk Digital e quero este produto da vitrine: " +
         p.nome + (p.condicao ? " (" + p.condicao.toLowerCase() + ")" : "") +
         " — " + formatarPreco(Number(p.preco) || 0) + ". Ainda tem disponível?";
       const qtdCarrinho = qtdNoCarrinho(p.id);
-      const acao = vendido
-        ? '<button class="btn btn-ghost" type="button" disabled>Vendido</button>'
+      const acao = (vendido || esgotado)
+        ? '<button class="btn btn-ghost" type="button" disabled>' + (esgotado ? "Esgotado" : "Vendido") + "</button>"
         : '<div class="product-actions">' +
             '<button class="btn btn-add-cart" type="button" data-add-cart="' + escapar(String(p.id)) +
               '" aria-label="Adicionar ' + escapar(p.nome) + ' ao carrinho">' +
@@ -2121,7 +3186,7 @@
           (refIlustrativa ? '<span class="product-ref-badge">Foto ilustrativa</span>' : "") +
           chipFotos + "</div>" +
         '<div class="product-body">' +
-          '<p class="product-price">' + formatarPreco(Number(p.preco) || 0) + "</p>" +
+          htmlPrecoPix(p) + htmlUrgencia(p) +
           "<h3>" + escapar(p.nome) + "</h3>" +
           (p.descricao ? '<p class="product-desc">' + escapar(p.descricao) + "</p>" : "") +
           acao +
@@ -2253,9 +3318,11 @@
     const galeria = fotosDoProduto(p);
     const fotos = galeria.fotos;
     const vendido = p.status === "vendido";
-    const selo = vendido ? "Vendido" : (p.condicao || p.selo);
+    const esgotado = esgotadoDe(p);
+    const indisponivel = vendido || esgotado;
+    const selo = vendido ? "Vendido" : esgotado ? "Esgotado" : (p.condicao || p.selo);
     const preco = formatarPreco(Number(p.preco) || 0);
-    const msg = "Olá! Vim pelo site da BA_R_R e quero este produto da vitrine: " +
+    const msg = "Olá! Vim pelo site da Volk Digital e quero este produto da vitrine: " +
       p.nome + (p.condicao ? " (" + p.condicao.toLowerCase() + ")" : "") +
       " — " + preco + ". Ainda tem disponível?";
 
@@ -2298,7 +3365,7 @@
 
     const chips = [p.categoria, p.condicao].filter(Boolean).map(function(c, i){
       return '<span class="detail-chip' + (i === 1 ? " accent" : "") + '">' + escapar(c) + "</span>";
-    }).join("");
+    }).join("") + htmlUrgencia(p);
     const feats = caracteristicasDe(p).map(function(f){
       return "<li>" +
         '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -2311,10 +3378,12 @@
       '<div class="detail-body">' +
         (chips ? '<div class="detail-chips">' + chips + "</div>" : "") +
         '<h2 id="detailTitle" tabindex="-1">' + escapar(p.nome) + "</h2>" +
-        '<p class="detail-price">' + preco + "</p>" +
+        htmlPrecoPix(p, "detail-price") +
         '<p class="detail-price-note">' + (vendido
           ? "Este produto já foi vendido. Chama no WhatsApp que eu vejo outro pra ti."
-          : "Adiciona ao carrinho e paga no Pix, ou pede direto no WhatsApp.") + "</p>" +
+          : esgotado
+          ? "Este produto esgotou. Chama no WhatsApp que eu vejo outro pra ti."
+          : "Preço à vista no Pix. Adiciona ao carrinho e paga aqui, ou pede direto no WhatsApp.") + "</p>" +
         (p.descricao
           ? "<h3>Sobre o produto</h3>" + '<p class="detail-desc">' + escapar(p.descricao) + "</p>"
           : "") +
@@ -2331,9 +3400,9 @@
       "</div>";
 
     $("detailBar").innerHTML =
-      '<div class="bar-price"><strong>' + preco + "</strong><span>" + escapar(p.nome) + "</span></div>" +
-      (vendido
-        ? '<button class="btn btn-ghost" type="button" disabled>Vendido</button>'
+      '<div class="bar-price"><strong>' + preco + '</strong><span>no Pix · ' + escapar(p.nome) + "</span></div>" +
+      (indisponivel
+        ? '<button class="btn btn-ghost" type="button" disabled>' + (esgotado ? "Esgotado" : "Vendido") + "</button>"
         : '<span class="qty-stepper" role="group" aria-label="Quantidade">' +
             '<button type="button" data-detail-qty="-1" aria-label="Diminuir quantidade">−</button>' +
             '<span class="qty-num" id="detailQty" aria-live="polite">1</span>' +
@@ -2341,23 +3410,24 @@
           "</span>" +
           '<button class="btn btn-ghost btn-add-detail" type="button" id="detailAddBtn">' +
             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17.5" cy="20" r="1.7" fill="currentColor"/><path d="M2.8 3.5h2.4l2.5 11.6a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7.5H6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            "Adicionar</button>" +
-          '<button class="btn btn-primary btn-buy-now" type="button" id="detailBuyBtn">Comprar agora</button>' +
+            "<span>Adicionar</span></button>" +
+          '<button class="btn btn-primary btn-buy-now" type="button" id="detailBuyBtn"><span>Comprar</span> <span>agora</span></button>' +
           '<a class="btn btn-wa btn-wa-icon" href="' + waLink(msg) + '" target="_blank" rel="noopener" ' +
             'aria-label="Pedir pelo WhatsApp" title="Pedir pelo WhatsApp">' +
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.7 7.6c.2-.5.5-.5.8-.5h.7c.2 0 .5 0 .6.5l.8 1.9c.1.2 0 .5-.2.7l-.6.7c.7 1.3 1.7 2.3 3 3l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.5.2.5.4.5.6v.7c0 .3-.2.6-.5.8-4.4 1.9-10.3-3.6-8.9-8.4z" fill="currentColor"/></svg>' +
           "</a>");
 
-    if (!vendido) {
+    if (!indisponivel) {
       let qtdDetalhe = 1;
+      const limiteDetalhe = limiteCompra(p);
       $("detailBar").querySelectorAll("[data-detail-qty]").forEach(function(btn){
         btn.addEventListener("click", function(){
-          qtdDetalhe = Math.min(99, Math.max(1, qtdDetalhe + Number(btn.getAttribute("data-detail-qty"))));
+          qtdDetalhe = Math.min(limiteDetalhe, Math.max(1, qtdDetalhe + Number(btn.getAttribute("data-detail-qty"))));
           $("detailQty").textContent = qtdDetalhe;
         });
       });
       $("detailAddBtn").addEventListener("click", function(){
-        adicionarAoCarrinho(p, qtdDetalhe);
+        adicionarAoCarrinho(p, qtdDetalhe, { botao:$("detailAddBtn"), origem:$("detailInner").querySelector(".detail-gallery") });
       });
       $("detailBuyBtn").addEventListener("click", function(){
         adicionarAoCarrinho(p, qtdDetalhe, { semToast:true });
@@ -2408,7 +3478,7 @@
       const prod = produtosAtuais.filter(function(x){
         return String(x.id) === btnAdd.getAttribute("data-add-cart");
       })[0];
-      if (prod) adicionarAoCarrinho(prod, 1);
+      if (prod) adicionarAoCarrinho(prod, 1, { botao:btnAdd, origem:btnAdd.closest(".product") });
       return;
     }
     if (ev.target.closest("a, button")) return;
@@ -2424,14 +3494,83 @@
 
   /* ============================================================
      CARRINHO + FINALIZAR COMPRA + PAGAMENTO PIX
-     Carrinho fica só na memória desta aba (sem localStorage).
+     Carrinho fica só na memória desta aba. Já nome, WhatsApp e
+     endereço do cliente ficam salvos no aparelho dele
+     (localStorage), pra próxima compra vir preenchida — ele pode
+     editar/trocar ou apagar quando quiser, no próprio checkout.
      O Pix é criado pela função do Supabase (CHECKOUT_FUNCTION_URL);
      sem ela configurada, o finalizar abre o WhatsApp com o pedido
      completo. Nenhuma chave secreta mora neste arquivo.
      ============================================================ */
   const carrinho = new Map(); // id do produto -> {id,nome,preco,condicao,categoria,foto,icone,qtd}
   let cartAberto = false, cartView = "carrinho", cartFocoAnterior = null;
-  let checkout = { nome:"", whatsapp:"", email:"", entrega:"entrega", endereco:"", complemento:"", obs:"" };
+  /* ---------- endereço salvo no aparelho do cliente ----------
+     Guarda só nome, WhatsApp, bairro, rua/número e referência,
+     neste aparelho (localStorage). Nada disso sai daqui por causa
+     do salvamento: os dados só vão pra loja quando ele finaliza
+     uma compra, como já acontecia. */
+  const CHAVE_DADOS_SALVOS = "volkDigitalDadosClienteV1";
+  function textoSalvo(valor, maximo){
+    return typeof valor === "string" ? valor.trim().slice(0, maximo) : "";
+  }
+  function carregarDadosSalvos(){
+    try {
+      const bruto = window.localStorage.getItem(CHAVE_DADOS_SALVOS);
+      if (!bruto) return null;
+      const obj = JSON.parse(bruto);
+      if (!obj || typeof obj !== "object") return null;
+      const dados = {
+        nome: textoSalvo(obj.nome, 70),
+        whatsapp: textoSalvo(obj.whatsapp, 16),
+        bairro: MOTOBOY_BAIRROS.indexOf(obj.bairro) >= 0 ? obj.bairro : "",
+        endereco: textoSalvo(obj.endereco, 140),
+        complemento: textoSalvo(obj.complemento, 100)
+      };
+      if (!dados.nome && !dados.whatsapp && !dados.endereco) return null;
+      return dados;
+    } catch (e) { return null; }
+  }
+  function dadosSalvosCompletos(dados){
+    const d = dados || dadosSalvos;
+    if (!d) return false;
+    const fone = d.whatsapp.replace(/\D/g, "");
+    return d.nome.length >= 2 &&
+      (fone.length === 10 || fone.length === 11) &&
+      MOTOBOY_BAIRROS.indexOf(d.bairro) >= 0 &&
+      d.endereco.length >= 6;
+  }
+  function salvarDadosCliente(){
+    const dados = {
+      nome: checkout.nome.trim(),
+      whatsapp: checkout.whatsapp.trim(),
+      bairro: checkout.bairro,
+      endereco: checkout.endereco.trim(),
+      complemento: checkout.complemento.trim()
+    };
+    if (!dados.nome && !dados.whatsapp && !dados.endereco) return false;
+    try {
+      window.localStorage.setItem(CHAVE_DADOS_SALVOS, JSON.stringify(dados));
+    } catch (e) { return false; }
+    dadosSalvos = dados;
+    return true;
+  }
+  function apagarDadosCliente(){
+    try { window.localStorage.removeItem(CHAVE_DADOS_SALVOS); } catch (e) {}
+    dadosSalvos = null;
+  }
+  let dadosSalvos = carregarDadosSalvos();
+  let checkout = { nome:"", whatsapp:"", email:"", entrega:"entrega", bairro:"", endereco:"", complemento:"", obs:"" };
+  if (dadosSalvos) {
+    checkout.nome = dadosSalvos.nome;
+    checkout.whatsapp = dadosSalvos.whatsapp;
+    checkout.bairro = dadosSalvos.bairro;
+    checkout.endereco = dadosSalvos.endereco;
+    checkout.complemento = dadosSalvos.complemento;
+  }
+  /* com endereço salvo completo, o checkout abre no resumo dele;
+     o botão "Editar / trocar endereço" reabre os campos */
+  let editandoDadosSalvos = !dadosSalvosCompletos();
+  let bairroListaAberta = false; // lista de bairros do motoboy (dropdown)
   let checkoutErros = {}, erroPagamento = "", enviandoPedido = false;
   let pagamento = null; // {id,copiaECola,qrImagem,expiraEm,status,totalCentavos,itens,cliente,entrega}
   let pollTimer = null, countTimer = null, toastTimer = null;
@@ -2449,6 +3588,20 @@
   function totalCarrinhoCentavos(){
     return itensCarrinho().reduce(function(soma, i){ return soma + centavos(i.preco) * i.qtd; }, 0);
   }
+  /* motoboy: taxa fixa em Itupiranga; grátis quando o subtotal em
+     produtos atinge MOTOBOY_GRATIS_A_PARTIR_DE. Retirada não paga. */
+  function taxaMotoboyCentavos(subtotalCent, tipoEntrega){
+    if (tipoEntrega === "retirada") return 0;
+    if (subtotalCent >= centavos(MOTOBOY_GRATIS_A_PARTIR_DE)) return 0;
+    return centavos(MOTOBOY_TAXA);
+  }
+  function totalComEntregaCentavos(){
+    const subtotal = totalCarrinhoCentavos();
+    return subtotal + taxaMotoboyCentavos(subtotal, checkout.entrega);
+  }
+  function faltaPraEntregaGratisCentavos(subtotalCent){
+    return Math.max(0, centavos(MOTOBOY_GRATIS_A_PARTIR_DE) - subtotalCent);
+  }
   function qtdNoCarrinho(id){
     const item = carrinho.get(String(id));
     return item ? item.qtd : 0;
@@ -2461,7 +3614,9 @@
     carrinho.forEach(function(item, id){
       const p = produtosAtuais.filter(function(x){ return String(x.id) === id; })[0];
       if (!p) return; // produto não veio nesta leitura: mantém o retrato
-      if (p.status !== "ativo") { carrinho.delete(id); mudou = true; return; }
+      if (p.status !== "ativo" || esgotadoDe(p)) { carrinho.delete(id); mudou = true; return; }
+      const limite = limiteCompra(p);
+      if (item.qtd > limite) { item.qtd = limite; mudou = true; }
       item.nome = p.nome; item.preco = Number(p.preco) || 0;
       item.condicao = p.condicao || ""; item.categoria = p.categoria || "";
       item.foto = fotosDoProduto(p).fotos[0] || ""; item.icone = p.icone || item.icone;
@@ -2521,13 +3676,70 @@
     $("cartToast").classList.remove("show");
     $("cartToast").hidden = true;
   }
+
+  /* micro-recompensa: a foto do produto voa até o botão do
+     carrinho e o botão confirma "Adicionado ✓" por um instante */
+  function animarParaCarrinho(origem, p){
+    if (!origem || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const alvo = $("cartBtn");
+    if (!alvo) return;
+    const imgOrigem = origem.querySelector ? origem.querySelector("img") : null;
+    const rO = (imgOrigem || origem).getBoundingClientRect();
+    const rA = alvo.getBoundingClientRect();
+    if (!rO.width || !rA.width) return;
+    const foto = fotosDoProduto(p).fotos[0];
+    const el = document.createElement("div");
+    el.className = "fly-item";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = foto ? '<img src="' + escapar(foto) + '" alt="" />' : ICONE_CARRINHO;
+    const tam = Math.min(92, Math.max(54, rO.width * 0.42));
+    el.style.width = tam + "px"; el.style.height = tam + "px";
+    el.style.left = (rO.left + rO.width / 2 - tam / 2) + "px";
+    el.style.top = (rO.top + rO.height / 2 - tam / 2) + "px";
+    document.body.appendChild(el);
+    const dx = (rA.left + rA.width / 2) - (rO.left + rO.width / 2);
+    const dy = (rA.top + rA.height / 2) - (rO.top + rO.height / 2);
+    const anim = el.animate([
+      { transform:"translate(0,0) scale(1)", opacity:1 },
+      { transform:"translate(" + (dx * 0.55) + "px," + (dy * 0.55 - 46) + "px) scale(.55)", opacity:.95, offset:.55 },
+      { transform:"translate(" + dx + "px," + dy + "px) scale(.14)", opacity:.35 }
+    ], { duration:680, easing:"cubic-bezier(.22,.8,.28,1)" });
+    anim.onfinish = function(){
+      el.remove();
+      const badge = $("cartBadge");
+      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+    };
+  }
+  function confirmarBotao(botao){
+    if (!botao) return;
+    const rotulo = botao.querySelector("span:not(.add-qty)");
+    if (!rotulo || botao.dataset.confirmando) return;
+    botao.dataset.confirmando = "1";
+    const antes = rotulo.textContent;
+    rotulo.textContent = "Adicionado ✓";
+    botao.classList.add("added");
+    setTimeout(function(){
+      rotulo.textContent = antes;
+      botao.classList.remove("added");
+      delete botao.dataset.confirmando;
+    }, 1500);
+  }
   function adicionarAoCarrinho(p, qtd, opcoes){
     opcoes = opcoes || {};
-    qtd = Math.min(99, Math.max(1, Number(qtd) || 1));
+    const limite = limiteCompra(p);
+    qtd = Math.max(1, Number(qtd) || 1);
     const id = String(p.id);
     const existente = carrinho.get(id);
+    const jaTem = existente ? existente.qtd : 0;
+    if (jaTem >= limite) {
+      mostrarToast(ehUsado(p) && estoqueDe(p) == null
+        ? "É peça única e já está no teu carrinho"
+        : "Só tem " + limite + " em estoque — já está tudo no carrinho");
+      return false;
+    }
+    qtd = Math.min(qtd, limite - jaTem);
     if (existente) {
-      existente.qtd = Math.min(99, existente.qtd + qtd);
+      existente.qtd = jaTem + qtd;
     } else {
       carrinho.set(id, {
         id: id, nome: p.nome, preco: Number(p.preco) || 0,
@@ -2539,14 +3751,24 @@
     if (!opcoes.semToast) {
       mostrarToast(qtd > 1 ? qtd + " itens adicionados" : "Adicionado ao carrinho");
     }
+    animarParaCarrinho(opcoes.origem, p);
+    confirmarBotao(opcoes.botao);
+    if (opcoes.origem && opcoes.origem.classList && opcoes.origem.classList.contains("product")) {
+      opcoes.origem.classList.remove("just-added");
+      void opcoes.origem.offsetWidth;
+      opcoes.origem.classList.add("just-added");
+    }
     if (cartAberto && cartView === "carrinho") renderCart();
+    return true;
   }
   function definirQtd(id, qtd){
     const item = carrinho.get(String(id));
     if (!item) return;
     qtd = Math.round(Number(qtd) || 0);
+    const prod = produtosAtuais.filter(function(x){ return String(x.id) === String(id); })[0];
+    const limite = prod ? limiteCompra(prod) : 99;
     if (qtd <= 0) carrinho.delete(String(id));
-    else item.qtd = Math.min(99, qtd);
+    else item.qtd = Math.min(limite, qtd);
     atualizarContadorCarrinho(false);
     renderCart();
   }
@@ -2589,7 +3811,15 @@
     else fecharCarrinho();
   });
   document.addEventListener("keydown", function(ev){
-    if (cartAberto && ev.key === "Escape") fecharCarrinho();
+    if (!cartAberto || ev.key !== "Escape") return;
+    if (bairroListaAberta) {
+      bairroListaAberta = false;
+      renderCart();
+      const toggle = $("ckBairroToggle");
+      if (toggle) toggle.focus({ preventScroll:true });
+      return;
+    }
+    fecharCarrinho();
   });
 
   /* ---------- peças da tela ---------- */
@@ -2601,24 +3831,59 @@
       return '<span class="' + classe + '"><b>' + (n < etapaAtual ? "✓" : n) + "</b>" + nome + "</span>";
     }).join("") + "</div>";
   }
-  function htmlResumo(itens, totalCent, entregaTipo){
+  /* entregaInfo: {tipo, bairro, taxaCentavos} (ou só o tipo, nas
+     telas antigas). totalCent já é o total final, com a taxa dentro. */
+  function htmlResumo(itens, totalCent, entregaInfo){
+    const info = (entregaInfo && typeof entregaInfo === "object")
+      ? entregaInfo : { tipo: entregaInfo };
+    const subtotalCent = itens.reduce(function(soma, i){
+      return soma + centavos(i.preco) * i.qtd;
+    }, 0);
+    const taxaCent = info.taxaCentavos != null ? info.taxaCentavos
+      : info.taxa_centavos != null ? info.taxa_centavos
+      : taxaMotoboyCentavos(subtotalCent, info.tipo);
     const linhas = itens.map(function(i){
       return '<div class="summary-line"><span class="nm"><span class="q">' + i.qtd + " ×</span> " +
         escapar(i.nome) + '</span><span class="vl">' +
         precoDeCentavos(centavos(i.preco) * i.qtd) + "</span></div>";
     }).join("");
-    const entregaLinha = entregaTipo === "retirada"
-      ? '<div class="summary-line"><span class="nm">Retirada</span><span class="vl">combinada com a loja</span></div>'
-      : '<div class="summary-line"><span class="nm">Entrega</span><span class="vl">a combinar no WhatsApp</span></div>';
+    let entregaLinha, nota;
+    if (info.tipo === "retirada") {
+      entregaLinha = '<div class="summary-line"><span class="nm">Retirada</span>' +
+        '<span class="vl free">sem taxa</span></div>';
+      nota = "Tu retira comigo: combinamos endereço e horário no WhatsApp.";
+    } else {
+      const onde = info.bairro
+        ? "Motoboy — " + escapar(info.bairro)
+        : "Motoboy — Itupiranga";
+      entregaLinha = '<div class="summary-line"><span class="nm">' + onde + "</span>" +
+        (taxaCent > 0
+          ? '<span class="vl">' + precoDeCentavos(taxaCent) + "</span>"
+          : '<span class="vl free">GRÁTIS</span>') + "</div>";
+      nota = taxaCent > 0
+        ? "Taxa fixa do motoboy já incluída no total do Pix. Faltam " +
+          precoDeCentavos(faltaPraEntregaGratisCentavos(subtotalCent)) +
+          " em produtos pra entrega sair grátis."
+        : "Entrega de motoboy grátis nesta compra (a partir de " +
+          formatarPreco(MOTOBOY_GRATIS_A_PARTIR_DE) + " em produtos).";
+      if (!info.bairro) nota += " Tu escolhe o bairro na próxima etapa.";
+    }
     return '<div class="summary-card"><h3>Resumo do pedido</h3>' + linhas +
-      '<div class="summary-sep"></div>' + entregaLinha +
       '<div class="summary-sep"></div>' +
-      '<div class="summary-total"><span>Total dos produtos</span><strong>' +
+      '<div class="summary-line"><span class="nm">Subtotal dos produtos</span>' +
+        '<span class="vl">' + precoDeCentavos(subtotalCent) + "</span></div>" +
+      entregaLinha +
+      '<div class="summary-sep"></div>' +
+      '<div class="summary-total"><span>Total no Pix</span><strong>' +
         precoDeCentavos(totalCent) + "</strong></div>" +
-      (entregaTipo === "retirada"
-        ? '<p class="summary-note">Tu retira comigo: combinamos endereço e horário no WhatsApp.</p>'
-        : '<p class="summary-note">A taxa de entrega (se tiver) é combinada contigo no WhatsApp antes de eu sair pra entregar — não entra neste total.</p>') +
-      "</div>";
+      '<p class="summary-note">' + nota + "</p></div>";
+  }
+  function infoEntregaAtual(subtotalCent){
+    return {
+      tipo: checkout.entrega,
+      bairro: checkout.entrega === "entrega" ? checkout.bairro : "",
+      taxaCentavos: taxaMotoboyCentavos(subtotalCent, checkout.entrega)
+    };
   }
   function htmlItemCarrinho(i){
     const visual = i.foto
@@ -2672,14 +3937,15 @@
 
     if (cartView === "checkout") { renderCheckout(inner, bar); return; }
 
-    const total = totalCarrinhoCentavos();
+    const subtotal = totalCarrinhoCentavos();
     inner.innerHTML = htmlEtapas(1) +
       '<h2 class="cart-title" id="cartTitle" tabindex="-1">Teu carrinho</h2>' +
       '<p class="cart-sub">Confere os itens e a quantidade. Depois é só finalizar e pagar no Pix.</p>' +
       '<div class="cart-layout"><div class="cart-items">' +
         itensCarrinho().map(htmlItemCarrinho).join("") +
         '<button class="btn btn-ghost" type="button" data-action="ver-vitrine">Continuar comprando</button>' +
-      '</div><div class="summary-col">' + htmlResumo(itensCarrinho(), total, checkout.entrega) +
+      '</div><div class="summary-col">' +
+        htmlResumo(itensCarrinho(), totalComEntregaCentavos(), infoEntregaAtual(subtotal)) +
         '<div class="summary-action">' +
           '<button class="btn btn-primary" type="button" data-action="ir-checkout">Finalizar compra</button>' +
         "</div></div></div>";
@@ -2694,38 +3960,146 @@
       (erro ? '<p class="error" role="alert">' + escapar(erro) + "</p>" : "") +
     "</div>";
   }
+  function htmlBairros(subtotalCent){
+    const taxaCent = taxaMotoboyCentavos(subtotalCent, "entrega");
+    const faltaCent = faltaPraEntregaGratisCentavos(subtotalCent);
+    const pct = Math.min(100, Math.round(
+      subtotalCent / centavos(MOTOBOY_GRATIS_A_PARTIR_DE) * 100));
+    return '<div class="bairro-box" id="ckBairroBox" tabindex="-1"' +
+        (checkoutErros.bairro ? ' aria-invalid="true"' : "") + ">" +
+      '<span class="sublabel" id="ckBairroLabel">Teu bairro em Itupiranga</span>' +
+      '<button class="bairro-select' + (checkout.bairro ? " tem-bairro" : "") +
+        '" type="button" id="ckBairroToggle" data-action="toggle-bairros"' +
+        ' aria-haspopup="listbox" aria-expanded="' + bairroListaAberta + '"' +
+        ' aria-labelledby="ckBairroLabel ckBairroAtual">' +
+        '<span class="bairro-atual" id="ckBairroAtual">' +
+          escapar(checkout.bairro || "Toca aqui e escolhe teu bairro") + "</span>" +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="2.4" ' +
+          'stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      "</button>" +
+      (bairroListaAberta
+        ? '<div class="bairro-list" role="listbox" aria-labelledby="ckBairroLabel">' +
+            MOTOBOY_BAIRROS.map(function(bairro){
+              return '<button class="bairro-option" type="button" role="option" ' +
+                'data-action="bairro" data-bairro="' + escapar(bairro) +
+                '" aria-selected="' + (checkout.bairro === bairro) + '">' +
+                escapar(bairro) + '<span class="check" aria-hidden="true"></span></button>';
+            }).join("") +
+          "</div>"
+        : "") +
+      (checkoutErros.bairro
+        ? '<p class="error" role="alert">' + escapar(checkoutErros.bairro) + "</p>" : "") +
+      '<p class="bairro-note">' +
+        (taxaCent > 0
+          ? "Taxa fixa de <b>" + formatarPreco(MOTOBOY_TAXA) + "</b> pra qualquer bairro urbano, " +
+            "já somada no total do Pix. Faltam <b>" + precoDeCentavos(faltaCent) +
+            "</b> em produtos pra entrega sair grátis."
+          : "<b>Entrega grátis nesta compra</b> — passou de " +
+            formatarPreco(MOTOBOY_GRATIS_A_PARTIR_DE) + " em produtos.") +
+        " Fora da cidade ou zona rural? Chama no WhatsApp que combinamos.</p>" +
+      (taxaCent > 0
+        ? '<div class="free-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+        : "") +
+    "</div>";
+  }
+  const ICONE_PIN = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="2"/></svg>';
+  /* resumo do endereço salvo: é o que o cliente vê na próxima
+     compra, já preenchido, com botão pra editar/trocar ou apagar */
+  function htmlEnderecoSalvo(entrega){
+    return '<div class="saved-box">' +
+      '<div class="saved-head">' + ICONE_PIN + "<div>" +
+        "<strong>Teu endereço salvo neste aparelho</strong>" +
+        "<span>" + (entrega
+          ? "Já vem preenchido pra compra ser mais rápida. Confere se está tudo certo:"
+          : "Nesta compra tu escolheu retirada — o endereço salvo fica guardado pra próxima.") +
+        "</span></div></div>" +
+      '<div class="saved-lines">' +
+        "<strong>" + escapar(checkout.nome) + "</strong>" +
+        "<span>WhatsApp: " + escapar(checkout.whatsapp) + "</span>" +
+        "<span>" + escapar(checkout.endereco) + " — " + escapar(checkout.bairro) +
+          ", Itupiranga/PA</span>" +
+        (checkout.complemento
+          ? "<span>Referência: " + escapar(checkout.complemento) + "</span>" : "") +
+        (checkout.email
+          ? "<span>E-mail: " + escapar(checkout.email) + "</span>" : "") +
+      "</div>" +
+      '<div class="saved-actions">' +
+        '<button class="btn btn-primary" type="button" data-action="editar-endereco">' +
+          "Editar / trocar endereço</button>" +
+        '<button class="btn btn-ghost btn-apagar" type="button" data-action="apagar-endereco">' +
+          "Apagar endereço salvo</button>" +
+      "</div></div>";
+  }
+  /* faixa mostrada enquanto edita um endereço que já estava salvo */
+  function htmlEditandoEndereco(){
+    return '<div class="saved-box">' +
+      '<div class="saved-head">' + ICONE_PIN + "<div>" +
+        "<strong>Editando teus dados salvos</strong>" +
+        "<span>Muda o que precisar aqui embaixo e toca em salvar — " +
+          "na próxima compra já vem do jeito novo.</span></div></div>" +
+      '<div class="saved-actions">' +
+        '<button class="btn btn-primary" type="button" data-action="salvar-endereco">' +
+          "Salvar neste aparelho</button>" +
+        (dadosSalvosCompletos()
+          ? '<button class="btn btn-ghost" type="button" data-action="cancelar-edicao-endereco">' +
+            "Cancelar</button>"
+          : "") +
+        '<button class="btn btn-ghost btn-apagar" type="button" data-action="apagar-endereco">' +
+          "Apagar endereço salvo</button>" +
+      "</div></div>";
+  }
   function renderCheckout(inner, bar){
-    const total = totalCarrinhoCentavos();
+    const subtotal = totalCarrinhoCentavos();
+    const total = totalComEntregaCentavos();
+    const taxaCent = taxaMotoboyCentavos(subtotal, "entrega");
     const pixAutomatico = !!CHECKOUT_FUNCTION_URL;
     const entrega = checkout.entrega === "entrega";
+    const mostrarResumoSalvo = !!dadosSalvos && !editandoDadosSalvos &&
+      dadosSalvosCompletos();
     inner.innerHTML = htmlEtapas(2) +
       '<h2 class="cart-title" id="cartTitle" tabindex="-1">Finalizar compra</h2>' +
-      '<p class="cart-sub">Teus dados pra eu separar o pedido e combinar a entrega ou a retirada.</p>' +
+      '<p class="cart-sub">' + (mostrarResumoSalvo
+        ? "Teu endereço já veio preenchido. É só conferir e pagar."
+        : "Teus dados pra eu separar o pedido e combinar a entrega ou a retirada.") + "</p>" +
       '<div class="cart-layout"><div>' +
         '<form class="checkout-card" id="checkoutForm" autocomplete="on" novalidate>' +
-          "<h3>Quem está comprando</h3>" +
-          campoCheckout("ckNome", "Teu nome", checkout.nome,
-            'type="text" placeholder="Ex.: Maria Silva" maxlength="70" autocomplete="name"', checkoutErros.nome) +
-          '<div class="two-col">' +
-            campoCheckout("ckWhats", "Teu WhatsApp", checkout.whatsapp,
-              'type="tel" placeholder="Ex.: (94) 99999-9999" maxlength="16" autocomplete="tel" inputmode="tel"', checkoutErros.whatsapp) +
-            campoCheckout("ckEmail", 'E-mail <span class="hint">(opcional, pra confirmação do Pix)</span>', checkout.email,
-              'type="email" placeholder="teu@email.com" maxlength="90" autocomplete="email"', checkoutErros.email) +
-          "</div>" +
+          (mostrarResumoSalvo
+            ? htmlEnderecoSalvo(entrega)
+            : "<h3>Quem está comprando</h3>" +
+              (dadosSalvos ? htmlEditandoEndereco() : "") +
+              campoCheckout("ckNome", "Teu nome", checkout.nome,
+                'type="text" placeholder="Ex.: Maria Silva" maxlength="70" autocomplete="name"', checkoutErros.nome) +
+              '<div class="two-col">' +
+                campoCheckout("ckWhats", "Teu WhatsApp", checkout.whatsapp,
+                  'type="tel" placeholder="Ex.: (94) 99999-9999" maxlength="16" autocomplete="tel" inputmode="tel"', checkoutErros.whatsapp) +
+                campoCheckout("ckEmail", 'E-mail <span class="hint">(opcional, pra confirmação do Pix)</span>', checkout.email,
+                  'type="email" placeholder="teu@email.com" maxlength="90" autocomplete="email"', checkoutErros.email) +
+              "</div>") +
           "<h3>Como tu quer receber?</h3>" +
-          '<div class="delivery-opts" role="group" aria-label="Entrega ou retirada">' +
+          '<div class="delivery-opts" role="group" aria-label="Motoboy ou retirada">' +
             '<button class="delivery-opt" type="button" data-action="entrega-tipo" data-tipo="entrega" aria-pressed="' + entrega + '">' +
-              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18.5" r="1.9" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="1.9" stroke="currentColor" stroke-width="2"/></svg>' +
-              "<span><strong>Entrega</strong><span>Levo até ti — endereço aqui embaixo, taxa combinada no WhatsApp.</span></span>" +
+              '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.2" cy="17.2" r="3.1" stroke="currentColor" stroke-width="2"/><circle cx="18.8" cy="17.2" r="3.1" stroke="currentColor" stroke-width="2"/><path d="M5.2 17.2L8.6 10h3.9l2.2 4.6M8.6 10L6.8 6.2H4M12.5 10l1.9-4h2.7l1.7 7.2M10.2 14.6h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              "<span><strong>Motoboy" +
+                (taxaCent > 0
+                  ? '<span class="fee-badge">' + formatarPreco(MOTOBOY_TAXA) + "</span>"
+                  : '<span class="fee-badge free">GRÁTIS</span>') +
+              "</strong><span>" +
+                (taxaCent > 0
+                  ? "Entrega dentro de Itupiranga, taxa fixa já no total. Grátis a partir de " +
+                    formatarPreco(MOTOBOY_GRATIS_A_PARTIR_DE) + " em produtos."
+                  : "Entrega dentro de Itupiranga — nesta compra a taxa sai grátis.") +
+              "</span></span>" +
             "</button>" +
             '<button class="delivery-opt" type="button" data-action="entrega-tipo" data-tipo="retirada" aria-pressed="' + (!entrega) + '">' +
               '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5L5.5 4h13L20 10.5M4 10.5h16M4 10.5V20h16v-9.5M9.5 20v-5.5h5V20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
               "<span><strong>Retirada</strong><span>Tu busca comigo — combinamos endereço e horário no WhatsApp.</span></span>" +
             "</button>" +
           "</div>" +
-          (entrega
-            ? campoCheckout("ckEndereco", "Endereço completo", checkout.endereco,
-                'type="text" placeholder="Rua, número, bairro e cidade" maxlength="140" autocomplete="street-address"', checkoutErros.endereco) +
+          (entrega && !mostrarResumoSalvo
+            ? htmlBairros(subtotal) +
+              campoCheckout("ckEndereco", "Rua e número", checkout.endereco,
+                'type="text" placeholder="Ex.: Av. Brasil, 95" maxlength="140" autocomplete="street-address"', checkoutErros.endereco) +
               campoCheckout("ckComplemento", 'Complemento / ponto de referência <span class="hint">(opcional)</span>', checkout.complemento,
                 'type="text" placeholder="Ex.: casa azul, perto da praça" maxlength="100"', "")
             : "") +
@@ -2733,6 +4107,11 @@
             '<label class="sublabel" for="ckObs">Observação <span class="hint">(opcional)</span></label>' +
             '<textarea id="ckObs" maxlength="300" placeholder="Algum recado sobre o pedido?">' + escapar(checkout.obs) + "</textarea>" +
           "</div>" +
+          (!dadosSalvos
+            ? '<div class="save-note">' + ICONE_PIN + "<span><b>Pra próxima compra ser mais rápida:</b> " +
+              "ao finalizar, teu nome, WhatsApp, bairro, rua/número e referência ficam " +
+              "salvos neste aparelho, já preenchidos. Dá pra editar ou apagar quando quiser.</span></div>"
+            : "") +
           '<div class="pix-box">' + ICONE_PIX + "<div><strong>Pagamento no Pix</strong><span>" +
             (pixAutomatico
               ? "Na próxima tela aparece o QR Code e o código copia e cola. Pagou, a confirmação é automática aqui mesmo."
@@ -2748,13 +4127,16 @@
           ? '<div class="checkout-alt"><button class="btn btn-ghost" type="button" data-action="finalizar-wa">' +
             "Prefiro finalizar pelo WhatsApp</button></div>"
           : "") +
-      '</div><div class="summary-col">' + htmlResumo(itensCarrinho(), total, checkout.entrega) +
+      '</div><div class="summary-col">' +
+        htmlResumo(itensCarrinho(), total, infoEntregaAtual(subtotal)) +
         '<div class="summary-action">' +
           '<button class="btn btn-primary" type="button" data-action="finalizar"' +
             (enviandoPedido ? " disabled" : "") + ">" +
             (enviandoPedido
               ? '<span class="spinner" aria-hidden="true"></span> Gerando teu Pix...'
-              : pixAutomatico ? "Pagar com Pix" : "Finalizar pelo WhatsApp") +
+              : pixAutomatico
+                ? "Pagar " + precoDeCentavos(total) + " no Pix"
+                : "Finalizar pelo WhatsApp") +
           "</button>" +
         "</div></div></div>";
     bar.innerHTML = "";
@@ -2782,7 +4164,7 @@
       '<div class="pix-pay">' +
         '<h2 class="cart-title" id="cartTitle" tabindex="-1">Paga com Pix</h2>' +
         '<p class="cart-sub">Abre o app do teu banco, escaneia o QR Code ou cola o código. ' +
-          "Confere se o recebedor é a BA_R_R antes de confirmar.</p>" +
+          "Confere se o recebedor é a Volk Digital antes de confirmar.</p>" +
         '<div class="pix-qr">' +
           (pagamento.qrImagem
             ? '<img src="' + escapar(pagamento.qrImagem) + '" alt="QR Code do Pix no valor de ' +
@@ -2803,7 +4185,7 @@
             : '<button class="btn btn-ghost" type="button" data-action="verificar-pix">Já paguei, verificar agora</button>') +
           '<a class="btn btn-wa" href="' + waLink(mensagemPedido(pagamento.itens, pagamento.totalCentavos,
               pagamento.cliente, pagamento.entrega,
-              "Olá! Fiz um pedido pelo site da BA_R_R e estou pagando no Pix.",
+              "Olá! Fiz um pedido pelo site da Volk Digital e estou pagando no Pix.",
               pagamento.id ? ["Código do pagamento: " + pagamento.id] : [])) +
             '" target="_blank" rel="noopener">' + ICONE_WA + "Falar com a loja no WhatsApp</a>" +
           '<button class="btn btn-ghost" type="button" data-action="cancelar-pix">Cancelar e voltar pro carrinho</button>' +
@@ -2824,14 +4206,16 @@
         "<p>Recebi teu Pix de <strong>" + precoDeCentavos(p.totalCentavos) + "</strong>. " +
           (p.entrega && p.entrega.tipo === "retirada"
             ? "Me chama no WhatsApp pra combinarmos a retirada."
-            : "Me chama no WhatsApp pra combinarmos a entrega.") + "</p>" +
+            : "Me chama no WhatsApp pra confirmar o endereço" +
+              (p.entrega && p.entrega.bairro ? " no bairro " + escapar(p.entrega.bairro) : "") +
+              " que eu já saio pra entregar de motoboy.") + "</p>" +
         '<div style="text-align:left;margin-bottom:20px">' +
-          htmlResumo(p.itens, p.totalCentavos, p.entrega ? p.entrega.tipo : "entrega") +
+          htmlResumo(p.itens, p.totalCentavos, p.entrega || "entrega") +
         "</div>" +
         '<div class="success-actions">' +
           '<a class="btn btn-wa btn-big" href="' + waLink(mensagemPedido(p.itens, p.totalCentavos,
               p.cliente, p.entrega,
-              "Olá! Acabei de pagar meu pedido pelo site da BA_R_R no Pix. ✅",
+              "Olá! Acabei de pagar meu pedido pelo site da Volk Digital no Pix. ✅",
               p.id ? ["Código do pagamento: " + p.id] : [])) +
             '" target="_blank" rel="noopener">' + ICONE_WA + "Combinar no WhatsApp</a>" +
           '<button class="btn btn-ghost" type="button" data-action="ver-vitrine">Voltar pra vitrine</button>' +
@@ -2874,17 +4258,34 @@
     if (checkout.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(checkout.email)) {
       checkoutErros.email = "Esse e-mail parece incompleto — confere ou deixa em branco.";
     }
-    if (checkout.entrega === "entrega" && checkout.endereco.length < 8) {
-      checkoutErros.endereco = "Pra entregar, preciso do endereço completo: rua, número, bairro e cidade.";
+    if (checkout.entrega === "entrega") {
+      if (MOTOBOY_BAIRROS.indexOf(checkout.bairro) < 0) {
+        checkoutErros.bairro = "Escolhe teu bairro em Itupiranga pra eu saber onde entregar.";
+        bairroListaAberta = true; // abre a lista pra ele escolher na hora
+      }
+      if (checkout.endereco.length < 6) {
+        checkoutErros.endereco = "Pra entregar de motoboy, preciso da rua e do número.";
+      }
     }
     return Object.keys(checkoutErros).length === 0;
   }
   function dadosEntrega(){
+    const subtotalCent = totalCarrinhoCentavos();
+    const taxaCent = taxaMotoboyCentavos(subtotalCent, checkout.entrega);
+    const motoboy = checkout.entrega === "entrega";
     return {
       tipo: checkout.entrega,
-      endereco: checkout.entrega === "entrega" ? checkout.endereco : "",
-      complemento: checkout.entrega === "entrega" ? checkout.complemento : "",
-      obs: checkout.obs
+      metodo: motoboy ? "motoboy" : "retirada",
+      cidade: motoboy ? MOTOBOY_CIDADE : "",
+      bairro: motoboy ? checkout.bairro : "",
+      endereco: motoboy ? checkout.endereco : "",
+      complemento: motoboy ? checkout.complemento : "",
+      obs: checkout.obs,
+      taxa: taxaCent / 100,
+      taxa_centavos: taxaCent,
+      taxa_gratis: motoboy && taxaCent === 0,
+      subtotal_centavos: subtotalCent,
+      total_centavos: subtotalCent + taxaCent
     };
   }
   function mensagemPedido(itens, totalCent, cliente, entrega, titulo, extras){
@@ -2894,13 +4295,24 @@
         (i.condicao ? " (" + i.condicao.toLowerCase() + ")" : "") +
         " — " + precoDeCentavos(centavos(i.preco) * i.qtd));
     });
-    linhas.push("*Total dos produtos: " + precoDeCentavos(totalCent) + "*", "");
+    const subtotalCent = itens.reduce(function(soma, i){
+      return soma + centavos(i.preco) * i.qtd;
+    }, 0);
+    const taxaCent = entrega && entrega.taxa_centavos != null
+      ? entrega.taxa_centavos : Math.max(0, totalCent - subtotalCent);
+    linhas.push("Subtotal dos produtos: " + precoDeCentavos(subtotalCent));
+    if (entrega && entrega.tipo !== "retirada") {
+      linhas.push("Motoboy" + (entrega.bairro ? " (" + entrega.bairro + ", Itupiranga)" : " (Itupiranga)") +
+        ": " + (taxaCent > 0 ? precoDeCentavos(taxaCent) : "GRÁTIS"));
+    }
+    linhas.push("*Total no Pix: " + precoDeCentavos(totalCent) + "*", "");
     if (cliente && cliente.nome) linhas.push("Nome: " + cliente.nome);
     if (cliente && cliente.whatsapp) linhas.push("WhatsApp: " + cliente.whatsapp);
     if (entrega && entrega.tipo === "retirada") {
       linhas.push("Retirada: quero buscar com a loja (combinamos endereço e horário).");
     } else if (entrega) {
-      linhas.push("Entrega: " + (entrega.endereco || ""));
+      linhas.push("Entrega de motoboy: " + (entrega.endereco || "") +
+        (entrega.bairro ? " — " + entrega.bairro : "") + ", Itupiranga/PA");
       if (entrega.complemento) linhas.push("Complemento/referência: " + entrega.complemento);
     }
     if (entrega && entrega.obs) linhas.push("Observação: " + entrega.obs);
@@ -2918,10 +4330,12 @@
   }
   function finalizarPeloWhatsApp(){
     if (!validarCheckout()) { renderCart(); focarPrimeiroErro(); return; }
+    /* digitou uma vez, fica salvo neste aparelho pra próxima */
+    if (salvarDadosCliente()) editandoDadosSalvos = false;
     erroPagamento = "";
-    abrirWhatsApp(mensagemPedido(itensCarrinho(), totalCarrinhoCentavos(),
+    abrirWhatsApp(mensagemPedido(itensCarrinho(), totalComEntregaCentavos(),
       { nome: checkout.nome, whatsapp: checkout.whatsapp }, dadosEntrega(),
-      "Olá! Quero finalizar esta compra pelo site da BA_R_R. 🛒",
+      "Olá! Quero finalizar esta compra pelo site da Volk Digital. 🛒",
       ["Forma de pagamento: Pix (me passa o código por aqui, por favor)."]));
     mostrarToast("Pedido aberto no WhatsApp");
   }
@@ -2935,15 +4349,28 @@
     if (enviandoPedido) return;
     if (!CHECKOUT_FUNCTION_URL) { finalizarPeloWhatsApp(); return; }
     if (!validarCheckout()) { renderCart(); focarPrimeiroErro(); return; }
+    /* digitou uma vez, fica salvo neste aparelho pra próxima */
+    if (salvarDadosCliente()) editandoDadosSalvos = false;
     erroPagamento = "";
     enviandoPedido = true;
     renderCart();
     const itens = itensCarrinho().map(function(i){
       return { id: i.id, nome: i.nome, preco: i.preco, qtd: i.qtd };
     });
-    const totalCent = totalCarrinhoCentavos();
     const cliente = { nome: checkout.nome, whatsapp: checkout.whatsapp, email: checkout.email };
     const entrega = dadosEntrega();
+    /* A taxa do motoboy entra no Pix como item da entrega: é assim
+       que o total cobrado já vem com os R$5 dentro (ou zerado,
+       quando a compra atinge o valor da entrega grátis). */
+    if (entrega.taxa_centavos > 0) {
+      itens.push({
+        id: "entrega-motoboy",
+        nome: "Entrega de motoboy — " + entrega.bairro + " (Itupiranga)",
+        preco: entrega.taxa_centavos / 100,
+        qtd: 1
+      });
+    }
+    const totalCent = entrega.total_centavos;
     fetchComPrazo(CHECKOUT_FUNCTION_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
@@ -3089,7 +4516,67 @@
     else if (acao === "entrega-tipo") {
       lerCheckoutDoDom();
       checkout.entrega = btn.getAttribute("data-tipo");
+      delete checkoutErros.bairro;
       renderCart();
+    }
+    else if (acao === "toggle-bairros") {
+      lerCheckoutDoDom();
+      bairroListaAberta = !bairroListaAberta;
+      renderCart();
+      const toggle = $("ckBairroToggle");
+      if (toggle) toggle.focus({ preventScroll:true });
+    }
+    else if (acao === "bairro") {
+      lerCheckoutDoDom();
+      checkout.bairro = btn.getAttribute("data-bairro") || "";
+      delete checkoutErros.bairro;
+      bairroListaAberta = false;
+      renderCart();
+      const toggle = $("ckBairroToggle");
+      if (toggle) toggle.focus({ preventScroll:true });
+    }
+    else if (acao === "editar-endereco") {
+      editandoDadosSalvos = true;
+      checkoutErros = {};
+      renderCart();
+      const nome = $("ckNome");
+      if (nome) { nome.focus({ preventScroll:false }); nome.select(); }
+    }
+    else if (acao === "salvar-endereco") {
+      if (!validarCheckout()) { renderCart(); focarPrimeiroErro(); return; }
+      if (salvarDadosCliente()) {
+        editandoDadosSalvos = false;
+        bairroListaAberta = false;
+        renderCart();
+        mostrarToast("Endereço salvo neste aparelho");
+      } else {
+        mostrarToast("Não consegui salvar neste aparelho");
+      }
+    }
+    else if (acao === "cancelar-edicao-endereco") {
+      if (dadosSalvos) {
+        checkout.nome = dadosSalvos.nome;
+        checkout.whatsapp = dadosSalvos.whatsapp;
+        checkout.bairro = dadosSalvos.bairro;
+        checkout.endereco = dadosSalvos.endereco;
+        checkout.complemento = dadosSalvos.complemento;
+      }
+      checkoutErros = {};
+      editandoDadosSalvos = false;
+      bairroListaAberta = false;
+      renderCart();
+    }
+    else if (acao === "apagar-endereco") {
+      apagarDadosCliente();
+      checkout.nome = ""; checkout.whatsapp = ""; checkout.bairro = "";
+      checkout.endereco = ""; checkout.complemento = "";
+      checkoutErros = {};
+      editandoDadosSalvos = true;
+      bairroListaAberta = false;
+      renderCart();
+      mostrarToast("Endereço apagado deste aparelho");
+      const nome = $("ckNome");
+      if (nome) nome.focus({ preventScroll:false });
     }
     else if (acao === "finalizar") finalizarPedido();
     else if (acao === "finalizar-wa") finalizarPeloWhatsApp();
@@ -3193,6 +4680,9 @@
     return {
       id: row.id, nome: row.nome || "", categoria: categoria,
       preco: Number(row.preco) || 0, descricao: row.descricao || "",
+      // só se as colunas existirem no banco — sem elas, nada é inventado
+      estoque: (row.estoque != null ? row.estoque : (row.quantidade != null ? row.quantidade : null)),
+      precoAntigo: (row.preco_antigo != null ? Number(row.preco_antigo) : (row.preco_de != null ? Number(row.preco_de) : null)),
       condicao: condicao,
       selo: condicao && CONDICOES.indexOf(row.selo) >= 0 ? "" : (row.selo || ""),
       foto: fotos[0] || "", fotos: fotos,
@@ -3954,6 +5444,82 @@
 
   carregarDoSupabase();
   renderProdutos();
+})();
+</script>
+
+<script>
+/* VOLK DIGITAL — camada de movimento: olhos do lobo seguem o toque/mouse,
+   cards inclinam em 3D, botões têm ripple e blocos entram ao rolar.
+   Tudo desligado com prefers-reduced-motion. */
+(function(){
+  "use strict";
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* olhos do lobo */
+  var olhos = document.getElementById("wolfEyes");
+  var marca = document.querySelector(".brand");
+  if (olhos && marca && !reduz) {
+    var pendente = false, mx = 0, my = 0;
+    window.addEventListener("pointermove", function(ev){
+      mx = ev.clientX; my = ev.clientY;
+      if (pendente) return; pendente = true;
+      requestAnimationFrame(function(){
+        pendente = false;
+        var r = marca.getBoundingClientRect();
+        var dx = (mx - (r.left + r.width / 2)) / Math.max(window.innerWidth, 1);
+        var dy = (my - (r.top + r.height / 2)) / Math.max(window.innerHeight, 1);
+        olhos.style.transform = "translate(" + (dx * 5).toFixed(2) + "px," + (dy * 4).toFixed(2) + "px)";
+      });
+    }, { passive:true });
+  }
+
+  /* ripple nos botões */
+  document.addEventListener("pointerdown", function(ev){
+    if (reduz) return;
+    var alvo = ev.target.closest ? ev.target.closest(".btn,.main-action,.cat-row button,.contact-chip") : null;
+    if (!alvo || alvo.classList.contains("btn-add-cart")) return;
+    var r = alvo.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 2.1;
+    var rip = document.createElement("span");
+    rip.className = "ripple";
+    rip.style.width = rip.style.height = d + "px";
+    rip.style.left = (ev.clientX - r.left) + "px";
+    rip.style.top = (ev.clientY - r.top) + "px";
+    alvo.appendChild(rip);
+    setTimeout(function(){ rip.remove(); }, 600);
+  }, { passive:true });
+
+  /* inclinação 3D dos cards (só com mouse) */
+  if (!reduz && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.addEventListener("pointermove", function(ev){
+      var card = ev.target.closest ? ev.target.closest(".product") : null;
+      document.querySelectorAll(".product[data-tilt]").forEach(function(c){
+        if (c !== card) { c.style.setProperty("--rx","0deg"); c.style.setProperty("--ry","0deg"); c.removeAttribute("data-tilt"); }
+      });
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width - .5;
+      var py = (ev.clientY - r.top) / r.height - .5;
+      card.setAttribute("data-tilt","1");
+      card.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
+    }, { passive:true });
+  }
+
+  /* entrada ao rolar */
+  var alvos = document.querySelectorAll(".how-card,.work-card,.quote-card,.trust-item,.info-card,.contact-card,.faq details,.trust-pill");
+  if (!reduz && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold:.12 });
+    alvos.forEach(function(el, i){
+      el.classList.add("reveal");
+      el.style.transitionDelay = (Math.min(i % 3, 2) * 70) + "ms";
+      io.observe(el);
+    });
+  }
 })();
 </script>
 </body>
